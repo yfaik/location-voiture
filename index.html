@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HAZEL CAR — Location de voitures au Maroc</title>
+  <meta name="description" content="Louez votre voiture au Maroc en quelques clics. Réservation WhatsApp, livraison aéroport, service premium.">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="HAZEL CAR">
+
+  <!-- Canonical + hreflang -->
+  <link rel="canonical" href="https://hazelcar.com/">
+  <link rel="alternate" href="https://hazelcar.com/" hreflang="fr-MA">
+  <link rel="alternate" href="https://hazelcar.com/" hreflang="x-default">
+
+  <!-- Favicons (مهم باش يبان اللوغو فنتائج Google) -->
+  <!-- وفّر هاد الملفات فعلاً فالمسارات المذكورة -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/icons/favicon-48.png" sizes="48x48">
+  <link rel="icon" type="image/png" href="/icons/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HAZEL CAR — Location de voitures au Maroc">
+  <meta property="og:description" content="Réservation rapide sur WhatsApp. Large choix de véhicules : citadines, SUV et luxe.">
+  <meta property="og:url" content="https://hazelcar.com/">
+  <meta property="og:image" content="https://hazelcar.com/image/IMG_8830.PNG">
+  <meta property="og:site_name" content="HAZEL CAR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HAZEL CAR — Location de voitures au Maroc">
+  <meta name="twitter:description" content="Réservation WhatsApp, livraison aéroport, service premium.">
+  <meta name="twitter:image" content="https://hazelcar.com/image/IMG_8830.PNG">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Structured Data: Organization + CarRental (باش Google يعرف اللوغو الرسمي) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HAZEL CAR",
+    "url": "https://hazelcar.com/",
+    "logo": "https://hazelcar.com/icons/logo-512.png",
+    "sameAs": [
+      "https://www.facebook.com/share/1SAkzEfSeV/?mibextid=wwXIfr",
+      "https://www.instagram.com/hazel.car01?igsh=MXFpcDlucWVkdmYxMQ==",
+      "https://wa.me/212666255730"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CarRental",
+    "name": "HAZEL CAR",
+    "url": "https://hazelcar.com/",
+    "image": "https://hazelcar.com/image/IMG_8830.PNG",
+    "logo": "https://hazelcar.com/icons/logo-512.png",
+    "telephone": "+212666255730",
+    "address": { "@type": "PostalAddress", "addressLocality": "Casablanca", "addressCountry": "MA" },
+    "areaServed": "Morocco",
+    "openingHours": "Mo-Su 08:00-22:00",
+    "sameAs": [
+      "https://www.facebook.com/share/1SAkzEfSeV/?mibextid=wwXIfr",
+      "https://www.instagram.com/hazel.car01?igsh=MXFpcDlucWVkdmYxMQ==",
+      "https://wa.me/212666255730"
+    ]
+  }
+  </script>
+
+  <style>
+    :root{--rouge:#e10600;--rouge2:#ff3b30;--txt:#f2f2f3;--txt-d:#bdbdbf;--bg:#0b0b0c;--bg2:#101113;--card:#141416;--line:#1d1d20;--radius:18px;--shadow:0 14px 36px rgba(0,0,0,.38)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{margin:0;color:var(--txt);background:linear-gradient(180deg,var(--bg),var(--bg2));font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin:0 auto}
+    section{padding:48px 0}
+    section[id]{scroll-margin-top:72px}
+
+    header{position:sticky;top:0;z-index:60;backdrop-filter:saturate(120%) blur(12px);background:rgba(11,11,12,.72);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 20px rgba(255,255,255,.08),0 8px 18px rgba(225,6,0,.25)}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .nav-links{display:flex;gap:2px}
+    .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;position:relative}
+    .nav-links a.active{background:rgba(255,255,255,.04);border-color:var(--line)}
+    .nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:linear-gradient(90deg,var(--rouge2),var(--rouge));opacity:0;transform:scaleX(.4);transition:.2s}
+    .nav-links a:hover::after{opacity:1;transform:scaleX(1)}
+    .cta{background:linear-gradient(180deg,var(--rouge2),var(--rouge));padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(225,6,0,.35)}
+    .menu-btn{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+    .menu-icon{width:20px;height:2px;background:currentColor;position:relative;display:block}
+    .menu-icon::before,.menu-icon::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor}
+    .menu-icon::before{top:-6px}.menu-icon::after{top:6px}
+    @media(max-width:820px){.nav-links{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
+      header.nav-open .nav-links{display:flex;flex-direction:column}
+      .menu-btn{display:inline-flex}}
+
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:0}
+    .slider{position:relative;height:clamp(420px,50vw,580px)}
+    .slider::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 22% 86%,rgba(8,8,10,.86) 0%,rgba(8,8,10,.58) 50%,rgba(8,8,10,.12) 86%,transparent 100%),linear-gradient(180deg,rgba(8,8,10,.3) 0%,rgba(8,8,10,.14) 42%,rgba(8,8,10,.9) 100%)}
+    .slide{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;transition:opacity .9s ease;transform:scale(1.08)}
+    .slide.active{opacity:1;animation:ken 8s ease-in-out both}
+    .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.22) 40%,rgba(0,0,0,.78))}
+    @keyframes ken{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){.slide.active{animation:none}}
+    .hero-caption{position:absolute;inset:auto 0 28px 0;z-index:2}
+    .hero-content{max-width:680px;padding:18px 22px 20px;border-radius:18px;background:linear-gradient(115deg,rgba(11,11,12,.76) 0%,rgba(11,11,12,.48) 72%,rgba(11,11,12,0) 100%);backdrop-filter:blur(4px)}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(225,6,0,.18);color:#ffd7d7;border:1px solid rgba(225,6,0,.42);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}
+    h1{font-size:clamp(24px,5.4vw,44px);margin:12px 0 8px;line-height:1.12;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+    .hero p{color:#e2e2e7;max-width:620px;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .hero-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+    .hero-btn:hover{transform:translateY(-2px)}
+    .hero-btn-primary{background:linear-gradient(180deg,var(--rouge2),var(--rouge));color:#fff;border:1px solid rgba(255,95,85,.45);box-shadow:0 10px 26px rgba(225,6,0,.4)}
+    .hero-btn-secondary{background:rgba(20,20,24,.78);color:var(--txt);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+    .hero-btn-secondary:hover{border-color:var(--rouge2);background:rgba(225,6,0,.14)}
+    @media(max-width:639px){.hero-content{padding:14px 16px 16px}}
+
+    .sec-head h2{font-size:clamp(22px,4.2vw,34px);margin:0 0 14px}
+    .sec-head h2::after{content:"";display:block;width:72px;height:3px;margin-top:10px;background:linear-gradient(90deg,var(--rouge2),var(--rouge));border-radius:999px;box-shadow:0 6px 22px rgba(225,6,0,.35)}
+
+    .brand-legend{color:var(--txt-d);margin:6px 0 10px}
+    .brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    @media(min-width:640px){.brands{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(min-width:980px){.brands{grid-template-columns:repeat(9,minmax(0,1fr))}}
+    .brand-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;place-items:center;transition:transform .18s, box-shadow .18s}
+    .brand-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+    .brand-card img{width:46px;height:46px;filter:invert(1);opacity:.9}
+
+    #featured{border-top:1px solid var(--line)}
+    .sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    .sec-head-row h2{margin-bottom:6px}
+    .sec-sub{margin:8px 0 0;color:var(--txt-d);font-size:15px}
+    .airport-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(225,6,0,.1);border:1px solid rgba(225,6,0,.32);color:#ffdcdc;font-size:13px;font-weight:600;white-space:nowrap}
+    .airport-pill svg{width:16px;height:16px;color:var(--rouge2);flex-shrink:0}
+    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:18px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s ease,border-color .22s ease}
+    .card:hover{transform:translateY(-4px);border-color:rgba(255,59,48,.3)}
+    .card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(120deg,rgba(255,59,48,.35),rgba(225,6,0,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .card-media{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 42%,#24262c 0%,#141518 76%,#0c0c0e 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+    .card-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) contrast(1.05) saturate(1.03);transition:transform .42s cubic-bezier(.22,1,.36,1),filter .35s ease}
+    .card:hover .card-media img{transform:scale(1.05);filter:brightness(.94) contrast(1.06) saturate(1.05)}
+    .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:radial-gradient(ellipse at center,rgba(12,12,14,0) 48%,rgba(12,12,14,.42) 84%,rgba(20,20,22,.78) 100%),linear-gradient(180deg,rgba(11,11,12,.22) 0%,rgba(11,11,12,0) 24%,rgba(11,11,12,0) 68%,rgba(20,20,22,.88) 100%)}
+    .card-body{padding:15px 15px 16px;display:flex;flex-direction:column;flex:1}
+    .car-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .badge-sm{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
+    .actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;font-size:14px;font-weight:600;flex:1;transition:background .18s,border-color .18s}
+    .btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+    .btn.primary{background:linear-gradient(180deg,var(--rouge2),var(--rouge));border-color:#5c0d0d;color:#fff;font-weight:700}
+    .btn.primary:hover{box-shadow:0 8px 20px rgba(225,6,0,.35)}
+
+    .about{border-block:1px solid var(--line)}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+    @media(min-width:980px){.about-grid{grid-template-columns:1.15fr .85fr}}
+    .about-text h2{font-size:clamp(22px,3.8vw,34px);margin:0 0 10px;line-height:1.18}
+    .about-lead{color:var(--txt-d);font-size:15.5px;line-height:1.65;margin:0 0 18px}
+    .features{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:14px;margin-top:12px}
+    @media(min-width:640px){.features{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .feature{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .2s,transform .2s}
+    .feature:hover{border-color:rgba(255,59,48,.32);transform:translateY(-2px)}
+    .feature-ico{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(225,6,0,.12);border:1px solid rgba(225,6,0,.32);color:var(--rouge2);margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .feature-ico svg{width:20px;height:20px}
+    .feature h4{margin:0 0 6px;font-size:16px}
+    .feature p{margin:0;color:var(--txt-d);font-size:14px;line-height:1.5}
+    .about-media{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 44px rgba(0,0,0,.48);background:#0c0c0e}
+    .about-media img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:brightness(.92) contrast(1.04);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+    .about-media:hover img{transform:scale(1.03)}
+    .about-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,11,12,0) 48%,rgba(11,11,12,.58) 100%),linear-gradient(180deg,rgba(11,11,12,.14) 0%,rgba(11,11,12,0) 35%,rgba(11,11,12,.84) 100%)}
+    .about-badge{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:10px 14px;border-radius:14px;background:rgba(14,14,17,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+    .about-badge-ico{width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(225,6,0,.18);border:1px solid rgba(255,59,48,.4);color:var(--rouge2);flex-shrink:0}
+    .about-badge-ico svg{width:15px;height:15px}
+    .about-badge-text{display:flex;flex-direction:column;line-height:1.25}
+    .about-badge-text strong{font-size:13.5px;color:#fff}
+    .about-badge-text span{font-size:12px;color:#cfcfd6}
+    .testimonials{margin-top:20px}
+    .twrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .tcard{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-top:2px solid rgba(225,6,0,.6);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+    .tquote-bg{position:absolute;top:14px;right:16px;width:30px;height:30px;color:#fff;opacity:.07;pointer-events:none}
+    .tstars{display:flex;align-items:center;gap:4px;color:#fbbf24}
+    .tstars svg{width:15px;height:15px;fill:currentColor}
+    .tstars .star-dim{color:#3a3a40}
+    .tcard-text{margin:12px 0 18px;color:#e4e4e9;font-size:14.5px;line-height:1.6}
+    .tcard-author{display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+    .tavatar{width:38px;height:38px;border-radius:999px;background:linear-gradient(135deg,rgba(225,6,0,.3),rgba(225,6,0,.1));border:1px solid rgba(255,59,48,.4);color:#ffd7d7;font-weight:700;font-size:15px;display:grid;place-items:center;flex-shrink:0}
+    .tauthor-meta{display:flex;flex-direction:column;gap:2px}
+    .tauthor-meta strong{font-size:14.5px;color:#fff}
+    .tverified{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--txt-d)}
+    .tverified svg{width:13px;height:13px;color:var(--rouge2)}
+    .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+    .faq details+details{margin-top:10px}
+
+    #contact{border-top:1px solid var(--line)}
+    .contact-card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+    footer{border-top:1px solid var(--line);color:var(--txt-d);padding:28px 0 34px;font-size:14px}
+    .footer-top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;margin-bottom:20px}
+    .footer-col{flex:1;min-width:220px}
+
+    .float-wa{position:fixed;right:16px;bottom:18px;z-index:80}
+    .float-wa a{display:flex;align-items:center;gap:8px;background:#25D366;color:#081B0D;border-radius:999px;padding:10px 14px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+    .to-top{position:fixed;right:16px;bottom:76px;display:none}
+    .to-top button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 12px}
+
+    :focus-visible{outline:2px solid var(--rouge2);outline-offset:3px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a href="#accueil" class="brand" aria-label="HAZEL CAR — Accueil">
+      <div class="logo">
+        <img src="image/logo2.jpeg" alt="Logo HAZEL CAR" width="42" height="42" decoding="async" fetchpriority="high">
+      </div>
+      <span>HAZEL CAR</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#accueil" class="active">Accueil</a>
+      <a href="#voitures">Nos voitures</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#temoignages">Avis</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="reserver.html">Réserver</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu"><span class="menu-icon"></span></button>
+  </div>
+</header>
+
+<section id="accueil" class="hero">
+  <div class="slider" id="slider" aria-hidden="true">
+    <div class="slide active" style="background-image:url('image/IMG_8830.PNG');"></div>
+    <div class="slide" style="background-image:url('image/images.jpg');"></div>
+  </div>
+  <div class="container hero-caption">
+    <div class="hero-content">
+      <span class="badge">Location premium</span>
+      <h1>Roulez l’esprit tranquille avec <span style="color:var(--rouge2)">HAZEL CAR</span></h1>
+      <p>Réservation instantanée via WhatsApp. Livraison à l’aéroport ou à domicile</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="reserver.html">Réserver maintenant</a>
+        <a class="hero-btn hero-btn-secondary" href="#voitures">Voir nos voitures</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voitures">
+  <div class="container">
+    <div class="sec-head"><h2>Nos marques</h2></div>
+    <p class="brand-legend">Cliquez sur une marque pour voir les modèles</p>
+    <div class="brands" id="brands" aria-label="Marques disponibles"></div>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="container">
+    <div class="sec-head sec-head-row">
+      <div>
+        <h2>Voitures en vedette</h2>
+        <p class="sec-sub">Nos modèles les plus demandés, prêts au départ à Casablanca et partout au Maroc.</p>
+      </div>
+      <span class="airport-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        Livraison aéroport disponible
+      </span>
+    </div>
+    <div id="featuredGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="a-propos" class="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <h2>Votre partenaire pour louer une voiture à Casablanca</h2>
+      <p class="about-lead">
+        Large gamme de véhicules : citadines, berlines, SUV, 4x4 et luxe.
+        Des modèles adaptés à tous les besoins — business, tourisme ou particuliers.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h4>Qualité</h4>
+          <p>Véhicules récents, révisés et propres. Service premium.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+          </div>
+          <h4>Flexibilité</h4>
+          <p>Formules personnalisées selon la durée et l’usage.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Disponibilité</h4>
+          <p>Livraison à l’aéroport 24/7 et réservation instantanée via WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-media">
+      <img src="image/images.jpg" alt="Range Rover Sport — HAZEL CAR Casablanca" />
+      <div class="about-badge">
+        <span class="about-badge-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <div class="about-badge-text">
+          <strong>Livraison aéroport 24/7</strong>
+          <span>Accueil personnalisé dès votre arrivée</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==== MODALE AVIS (كتشدّ التعاليق من LocalStorage) ==== -->
+<style>
+  .rate-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:120}
+  .rate-modal{width:min(560px,92%);background:#141414;border:1px solid #242424;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:18px}
+  .rate-modal h3{margin:0 0 6px}
+  .stars{display:flex;gap:8px;margin:8px 0 10px}
+  .star{font-size:28px;cursor:pointer;filter:grayscale(1);opacity:.7}
+  .star.on{filter:none;opacity:1}
+  .rate-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+</style>
+<div class="rate-backdrop" id="rateBackdrop">
+  <div class="rate-modal" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
+    <h3 id="rateTitle">Merci ! Laissez un avis ⭐</h3>
+    <p style="color:#cfcfcf;margin:0 0 6px">Votre retour apparaît (après actualisation) dans la page d’accueil.</p>
+    <div class="stars" id="rateStars" aria-label="Note en étoiles">
+      <span class="star" data-v="1">★</span>
+      <span class="star" data-v="2">★</span>
+      <span class="star" data-v="3">★</span>
+      <span class="star" data-v="4">★</span>
+      <span class="star" data-v="5">★</span>
+    </div>
+    <label for="rateName" style="font-size:14px;color:#dcdcdc;display:block;margin:8px 0 6px">Votre nom</label>
+    <input id="rateName" type="text" placeholder="Ex : Yassine" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2b2b2b;background:#101010;color:#f3f3f3">
+    <label for="rateComment" style="font-size:14px;color:#dcdcdc;display:block;margin:10px 0 6px">Commentaire</label>
+    <textarea id="rateComment" rows="3" placeholder="Service top, livraison à l’aéroport à l’heure, etc." style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2b2b2b;background:#101010;color:#f3f3f3"></textarea>
+    <div class="rate-actions">
+      <button class="btn" id="rateCancel">Plus tard</button>
+      <button class="btn primary" id="rateSave">Publier</button>
+    </div>
+  </div>
+</div>
+
+<section id="temoignages" class="testimonials">
+  <div class="container">
+    <div class="sec-head"><h2>Ils nous font confiance</h2></div>
+    <div class="twrap" id="twrap"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <h2>Besoin d’aide ?</h2>
+      <p>Écrivez-nous sur WhatsApp et nous répondons rapidement.</p>
+      <a class="cta" href="https://wa.me/212666255730?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20voitures" target="_blank" rel="noopener">💬 Ouvrir WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col"><h4>HAZEL CAR</h4><p>Location de voitures au Maroc — confort, sécurité et prix compétitifs.</p></div>
+      <div class="footer-col"><h4>Contact</h4><p>Tél: +212 06 66 25 57 30 / +212 06 68 52 92 01<br>Email: hazelcar@gmail.com<br>Adresse: Casablanca — Benslimane, Maroc</p></div>
+      <div class="footer-col"><h4>Suivez-nous</h4>
+        <p>
+          <a href="https://www.facebook.com/share/1SAkzEfSeV/?mibextid=wwXIfr">Facebook</a> ·
+          <a href="https://www.instagram.com/hazel.car01?igsh=MXFpcDlucWVkdmYxMQ==">Instagram</a> ·
+          <a href="https://wa.me/212666255730?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20voitures">WhatsApp</a>
+        </p>
+      </div>
+    </div>
+    <div>© <span id="year"></span> HAZEL CAR — Tous droits réservés</div>
+  </div>
+</footer>
+
+<div class="to-top" id="toTop"><button aria-label="Haut de page">↑</button></div>
+<div class="float-wa"><a href="https://wa.me/212666255730" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+  // Render verified client reviews (built-in + saved from reserver.html)
+  (function(){
+    const STAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>';
+    const QUOTE_SVG='<svg class="tquote-bg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>';
+    const VERIFIED_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+    function escapeHtml(str){
+      return String(str||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function buildStars(rating){
+      const count=Math.max(1,Math.min(5,Number(rating)||5));
+      return Array.from({length:5},(_,i)=>`<span class="${i<count?'':'star-dim'}">${STAR_SVG}</span>`).join('');
+    }
+    function renderReviewCard(r){
+      const el=document.createElement('article');
+      el.className='tcard';
+      const name=(r.name||'Client').trim();
+      const initial=escapeHtml(name.charAt(0).toUpperCase()||'C');
+      const comment=r.comment ? escapeHtml(r.comment) : '(sans commentaire)';
+      const dateStr=r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '';
+      const subLabel=r.meta || (dateStr ? `Client vérifié · ${dateStr}` : 'Client vérifié');
+      el.innerHTML=`
+        ${QUOTE_SVG}
+        <div>
+          <div class="tstars" aria-label="Note ${Math.max(1,Math.min(5,Number(r.rating)||5))} sur 5">${buildStars(r.rating)}</div>
+          <p class="tcard-text">${comment}</p>
+        </div>
+        <div class="tcard-author">
+          <div class="tavatar" aria-hidden="true">${initial}</div>
+          <div class="tauthor-meta">
+            <strong>${escapeHtml(name)}</strong>
+            <span class="tverified">${VERIFIED_SVG}<span>${escapeHtml(subLabel)}</span></span>
+          </div>
+        </div>`;
+      return el;
+    }
+
+    const defaultReviews=[
+      { name:'Yassine', rating:5, comment:'Voiture propre et service au top. Réponse rapide sur WhatsApp.', meta:'Client vérifié · Casablanca CMN' },
+      { name:'Sara', rating:5, comment:'Livraison à l’aéroport à l’heure. Prix correct, je recommande.', meta:'Client vérifié · Livraison aéroport' },
+      { name:'Imane', rating:5, comment:'Réservation facile, équipe très sympa. J’ai pris une Clio 5, nickel.', meta:'Client vérifié · Renault Clio 5' }
+    ];
+    let saved=[];
+    try{ saved=JSON.parse(localStorage.getItem('hazel_reviews')||'[]'); }catch(e){}
+    const twrap=document.getElementById('twrap');
+    const combined=[...(Array.isArray(saved)?saved.slice(0,15):[]), ...defaultReviews];
+    combined.forEach(r=>twrap.appendChild(renderReviewCard(r)));
+  })();
+
+  // Header menu / Active link / Back to top
+  window.addEventListener('scroll',()=>{document.getElementById('toTop').style.display=window.scrollY>300?'block':'none'});
+  document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  (function(){const btn=document.getElementById('menuBtn');const header=document.querySelector('header');btn&&btn.addEventListener('click',()=>header.classList.toggle('nav-open'));const links=[...document.querySelectorAll('.nav-links a[href^="#"]')];const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);window.addEventListener('scroll',()=>{let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<=120) cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));});})();
+
+  // Hero slider
+  const slides=document.querySelectorAll('.slide'); let idx=0, timer=null; const slider=document.getElementById('slider');
+  function show(i){slides.forEach((s,j)=>s.classList.toggle('active', j===i));}
+  function start(){ timer=setInterval(()=>{ idx=(idx+1)%slides.length; show(idx); }, 5200); }
+  function stop(){ if(timer) clearInterval(timer); }
+  slider.addEventListener('mouseenter', stop); slider.addEventListener('mouseleave', start); start();
+
+  // Brands → reserver.html?brand=...
+  const brandLogos={
+    'Hyundai':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/hyundai.svg',
+    'Dacia':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dacia.svg',
+    'Peugeot':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/peugeot.svg',
+    'Opel':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/opel.svg',
+    'Mercedes':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mercedes.svg',
+    'SEAT':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/seat.svg',
+    'Cupra':'image/cupra.svg',
+    'Volkswagen':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/volkswagen.svg',
+    'Renault':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/renault.svg'};
+  const brandsEl=document.getElementById('brands');
+  Object.keys(brandLogos).forEach(b=>{
+    const a=document.createElement('a');
+    a.className='brand-card';
+    a.href=`reserver.html?brand=${encodeURIComponent(b)}`;
+    a.setAttribute('aria-label',`Voir ${b}`);
+    a.innerHTML=`<img src="${brandLogos[b]}" alt="${b}">`;
+    brandsEl.appendChild(a);
+  });
+
+  // Featured cars (rates matched with reserver.html)
+  const featuredCars=[
+    { brand:'Hyundai', name:'CRETA',   img:'image/creta8.jpeg',  fuel:'Essence', gear:'Automatique', price:420 },
+    { brand:'Dacia',   name:'DUSTER',  img:'image/duster1.jpg',  fuel:'Diesel',  gear:'Manuelle',    price:380 },
+    { brand:'Peugeot', name:'208',     img:'image/208.jpg',      fuel:'Diesel',  gear:'Manuelle',    price:280 },
+    { brand:'Opel',    name:'CORSA',   img:'image/CORSA.jpg',    fuel:'Diesel',  gear:'Manuelle',    price:280 },
+    { brand:'Mercedes',name:'Class-A', img:'image/CLASS A.jpg',  fuel:'Diesel',  gear:'Automatique', price:850 },
+    { brand:'SEAT',    name:'IBIZA',   img:'image/IBIZA.jpg',    fuel:'Essence', gear:'Automatique', price:300 },
+    { brand:'Volkswagen',name:'Golf 8',img:'image/GOLF 8.jpg',   fuel:'Diesel',  gear:'Automatique', price:550 },
+    { brand:'Renault', name:'CLIO 5',  img:'image/clio5.jpg',    fuel:'Diesel',  gear:'Manuelle',    price:280 }
+  ];
+  const featuredGrid=document.getElementById('featuredGrid');
+  function renderFeatured(list){
+    featuredGrid.innerHTML='';
+    list.forEach(c=>{
+      const el=document.createElement('article'); el.className='card';
+      el.innerHTML=`
+        <div class="card-media"><img src="${c.img}" alt="${c.brand} ${c.name}" loading="lazy"></div>
+        <div class="card-body">
+          <div class="car-title">
+            <strong>${c.brand} ${c.name}</strong>
+            <span class="price-badge">À partir de ${c.price} DH/jour</span>
+          </div>
+          <div class="badges"><span class="badge-sm">${c.gear}</span><span class="badge-sm">${c.fuel}</span><span class="badge-sm">Toutes options</span></div>
+          <div class="actions">
+            <a class="btn" href="reserver.html?brand=${encodeURIComponent(c.brand)}">Voir modèles</a>
+            <a class="btn primary" href="https://wa.me/212666255730?text=${encodeURIComponent('Bonjour, je veux réserver '+c.brand+' '+c.name)}" target="_blank" rel="noopener">Réserver</a>
+          </div>
+        </div>`;
+      featuredGrid.appendChild(el);
+    });
+  }
+  renderFeatured(featuredCars);
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

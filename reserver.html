@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HAZEL CAR — Réserver votre voiture</title>
+  <meta name="description" content="Choisissez une marque, saisissez vos infos et envoyez la demande sur WhatsApp. Livraison aéroport possible.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://hazelcar.com/reserver.html">
+  <meta property="og:title" content="HAZEL CAR — Réserver votre voiture">
+  <meta property="og:description" content="Réservation simple via WhatsApp. Choisissez la marque et envoyez votre demande.">
+  <meta property="og:image" content="https://hazelcar.com/image/IMG_8830.PNG">
+  <meta property="og:url" content="https://hazelcar.com/reserver.html">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="image/logo2.jpeg">
+  <style>
+    :root{--rouge:#e10600;--rouge2:#ff3b30;--txt:#f1f1f1;--txt-d:#bdbdbd;--card:#141416;--line:#1d1d20;--radius:18px;--shadow:0 12px 28px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(180deg,#0b0b0c,#101113);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin:0 auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:38px;height:38px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 20px rgba(255,255,255,.12),0 8px 16px rgba(225,6,0,.25)}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .cta{background:linear-gradient(180deg,var(--rouge2),var(--rouge));padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 22px rgba(225,6,0,.35)}
+    h1{font-size:clamp(22px,5vw,38px);margin:18px 0 6px}
+    p.lead{color:var(--txt-d);margin:0 0 14px}
+
+    .brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    @media(min-width:640px){.brands{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(min-width:980px){.brands{grid-template-columns:repeat(9,minmax(0,1fr))}}
+    .brand-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;place-items:center;cursor:pointer;transition:transform .18s, box-shadow .18s, border-color .18s, background .18s}
+    .brand-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .brand-card.active{border-color:var(--rouge2);background:rgba(225,6,0,.12);box-shadow:0 0 0 1px rgba(255,59,48,.45),0 10px 26px rgba(225,6,0,.28);transform:translateY(-2px)}
+    .brand-card img{width:46px;height:46px;margin:0 auto;filter:invert(1);opacity:.9;transition:opacity .18s}
+    .brand-card.active img{opacity:1}
+
+    .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
+    .filter-reset{display:none;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13px;cursor:pointer;transition:border-color .18s,background .18s}
+    .filter-reset:hover{border-color:var(--rouge2);background:rgba(225,6,0,.1)}
+    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s}
+    .card:hover{transform:translateY(-3px)}
+    .card::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(120deg,rgba(255,59,48,.35),rgba(225,6,0,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .card-media{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 42%,#24262c 0%,#141518 76%,#0c0c0e 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+    .card-media img{width:100%;height:100%;object-fit:cover;filter:brightness(.88) contrast(1.05) saturate(1.03);transition:transform .42s cubic-bezier(.22,1,.36,1),filter .35s ease}
+    .card:hover .card-media img{transform:scale(1.05);filter:brightness(.94) contrast(1.06) saturate(1.05)}
+    .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:radial-gradient(ellipse at center,rgba(12,12,14,0) 48%,rgba(12,12,14,.42) 84%,rgba(20,20,22,.78) 100%),linear-gradient(180deg,rgba(11,11,12,.22) 0%,rgba(11,11,12,0) 24%,rgba(11,11,12,0) 68%,rgba(20,20,22,.88) 100%)}
+    .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+    .car-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .meta{color:var(--txt-d);font-size:14px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+    .actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#151515;color:var(--txt);cursor:pointer;font-family:inherit;font-size:14px;transition:background .18s,border-color .18s,box-shadow .18s}
+    .btn:hover{background:#1c1c20;border-color:rgba(255,255,255,.18)}
+    .btn.primary{background:linear-gradient(180deg,var(--rouge2),var(--rouge));border-color:#5c0d0d;color:#fff;font-weight:700}
+    .btn.primary:hover{box-shadow:0 8px 20px rgba(225,6,0,.35)}
+    .empty{color:var(--txt-d);padding:20px;border:1px dashed #343434;border-radius:12px;text-align:center}
+
+    .modal-backdrop{position:fixed;inset:0;background:rgba(6,6,8,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+    .modal-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+    .modal{width:min(640px,100%);max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#17171a,#121215);border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6);padding:22px;transform:translateY(14px) scale(.98);opacity:0;transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+    .modal-backdrop.is-open .modal{transform:translateY(0) scale(1);opacity:1}
+    @media(max-width:559px){.modal{padding:18px}}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .modal-head h3{margin:0;font-size:19px}
+    .form-row{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+    .modal-head + .form-row{margin-top:0}
+    @media(min-width:560px){.form-row{grid-template-columns:1fr 1fr}}
+    .form-field{margin-top:14px}
+    label{font-size:13.5px;color:#dcdcdc;margin-bottom:6px;display:block;font-weight:500}
+    input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #2b2b30;background:#0f0f12;color:#f3f3f3;font-family:inherit;font-size:14px;transition:border-color .18s,box-shadow .18s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(255,59,48,.75);box-shadow:0 0 0 3px rgba(225,6,0,.15)}
+    .spec-value{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#f3f3f3;font-size:14px;display:flex;align-items:center;gap:10px}
+    .spec-chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+    .spec-chip svg{width:16px;height:16px;color:var(--rouge2);flex-shrink:0}
+    .spec-pill{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;font-weight:700;white-space:nowrap}
+    .price-summary{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(225,6,0,.13),rgba(255,255,255,.02));border:1px solid rgba(225,6,0,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .price-summary.is-error{background:rgba(255,59,48,.12);border-color:rgba(255,59,48,.55)}
+    .price-summary-label{font-size:13px;color:var(--txt-d)}
+    .price-summary-label strong{display:block;font-size:14px;color:var(--txt);margin-bottom:2px}
+    .price-summary-total{font-size:20px;font-weight:800;color:#fff;text-align:right}
+    .price-summary.is-error .price-summary-total{font-size:13px;font-weight:600;color:#ffb4ae}
+    .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+    :focus-visible{outline:2px solid var(--rouge2);outline-offset:3px}
+  </style>
+  <style>
+  .rate-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:120}
+  .rate-modal{width:min(560px,92%);background:#141414;border:1px solid #242424;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:18px}
+  .rate-modal h3{margin:0 0 6px}
+  .stars{display:flex;gap:8px;margin:8px 0 10px}
+  .star{font-size:28px;cursor:pointer;filter:grayscale(1);opacity:.7}
+  .star.on{filter:none;opacity:1}
+  .rate-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Retour à l'accueil"><div class="logo"><img src="image/logo2.jpeg" alt="Logo HAZEL CAR"></div><span>HAZEL CAR</span></a>
+      <a class="cta" href="index.html">← Retour au site</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Choisissez une marque</h1>
+    <p class="lead">Cliquez sur un logo pour voir les modèles, puis <strong>Réserver</strong> pour envoyer votre demande sur WhatsApp.</p>
+
+    <div class="brands" id="brands" role="group" aria-label="Filtrer par marque"></div>
+
+    <div class="sec-head">
+      <h2 id="resultTitle">Toutes les voitures</h2>
+      <button type="button" class="filter-reset" id="resetBrandBtn">Toutes les marques ✕</button>
+    </div>
+    <div id="carsGrid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <div class="modal-backdrop" id="reserveModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Réserver — <span id="carName">Voiture</span></h3>
+        <span class="spec-pill" id="carDailyPriceBadge">—</span>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="dateStart">Date de début</label>
+          <input type="date" id="dateStart" required>
+        </div>
+        <div>
+          <label for="dateEnd">Date de fin</label>
+          <input type="date" id="dateEnd" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Boîte</label>
+          <div class="spec-value">
+            <span class="spec-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/><path d="M18 8v3a2 2 0 0 1-2 2H6"/></svg>
+              <span id="carGearText">—</span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <label>Carburant</label>
+          <div class="spec-value">
+            <span class="spec-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M15 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2"/><path d="M6 12h6"/><path d="M2 22h14"/></svg>
+              <span id="carFuelText">—</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="pickup">Retrait</label>
+          <select id="pickup" required>
+            <option value="">Sélectionnez…</option>
+            <optgroup label="Aéroports (prioritaires)">
+              <option>Aéroport Mohammed V — Casablanca (CMN)</option>
+              <option>Aéroport Rabat–Salé (RBA)</option>
+              <option>Aéroport Marrakech Menara (RAK)</option>
+              <option>Aéroport Agadir Al Massira (AGA)</option>
+              <option>Aéroport Tanger Ibn Battouta (TNG)</option>
+              <option>Aéroport Fès–Saïs (FEZ)</option>
+              <option>Aéroport Oujda Angads (OUD)</option>
+              <option>Aéroport Nador El Aroui (NDR)</option>
+              <option>Aéroport Al Hoceïma — Cherif Al Idrissi (AHU)</option>
+              <option>Aéroport Errachidia — Moulay Ali Cherif (ERH)</option>
+              <option>Aéroport Ouarzazate (OZZ)</option>
+              <option>Aéroport Laâyoune — Hassan I (EUN)</option>
+              <option>Aéroport Dakhla (VIL)</option>
+            </optgroup>
+            <optgroup label="Villes du Maroc">
+              <option>Casablanca</option><option>Rabat</option><option>Salé</option><option>Mohammedia</option><option>Kénitra</option><option>Témara</option><option>Tanger</option><option>Tétouan</option><option>Chefchaouen</option><option>Larache</option><option>Fès</option><option>Meknès</option><option>Ifrane</option><option>Oujda</option><option>Nador</option><option>Al Hoceïma</option><option>Taounate</option><option>Taza</option><option>El Jadida</option><option>Safi</option><option>Essaouira</option><option>Marrakech</option><option>Agadir</option><option>Taroudant</option><option>Tiznit</option><option>Ouarzazate</option><option>Errachidia</option><option>Tinghir</option><option>Midelt</option><option>Béni Mellal</option><option>Khouribga</option><option>Settat</option><option>Berrechid</option><option>Benslimane</option><option>Youssoufia</option><option>Chichaoua</option><option>Laâyoune</option><option>Dakhla</option><option>Guelmim</option><option>Tan-Tan</option>
+            </optgroup>
+            <optgroup label="Livraison">
+              <option>Livraison à domicile (Casablanca)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <label for="dropoff">Retour</label>
+          <select id="dropoff" required>
+            <option value="">Sélectionnez…</option>
+            <optgroup label="Aéroports (prioritaires)">
+              <option>Aéroport Mohammed V — Casablanca (CMN)</option>
+              <option>Aéroport Rabat–Salé (RBA)</option>
+              <option>Aéroport Marrakech Menara (RAK)</option>
+              <option>Aéroport Agadir Al Massira (AGA)</option>
+              <option>Aéroport Tanger Ibn Battouta (TNG)</option>
+              <option>Aéroport Fès–Saïs (FEZ)</option>
+              <option>Aéroport Oujda Angads (OUD)</option>
+              <option>Aéroport Nador El Aroui (NDR)</option>
+              <option>Aéroport Al Hoceïma — Cherif Al Idrissi (AHU)</option>
+              <option>Aéroport Errachidia — Moulay Ali Cherif (ERH)</option>
+              <option>Aéroport Ouarzazate (OZZ)</option>
+              <option>Aéroport Laâyoune — Hassan I (EUN)</option>
+              <option>Aéroport Dakhla (VIL)</option>
+            </optgroup>
+            <optgroup label="Villes du Maroc">
+              <option>Casablanca</option><option>Rabat</option><option>Salé</option><option>Mohammedia</option><option>Kénitra</option><option>Témara</option><option>Tanger</option><option>Tétouan</option><option>Chefchaouen</option><option>Larache</option><option>Fès</option><option>Meknès</option><option>Ifrane</option><option>Oujda</option><option>Nador</option><option>Al Hoceïma</option><option>Taounate</option><option>Taza</option><option>El Jadida</option><option>Safi</option><option>Essaouira</option><option>Marrakech</option><option>Agadir</option><option>Taroudant</option><option>Tiznit</option><option>Ouarzazate</option><option>Errachidia</option><option>Tinghir</option><option>Midelt</option><option>Béni Mellal</option><option>Khouribga</option><option>Settat</option><option>Berrechid</option><option>Benslimane</option><option>Youssoufia</option><option>Chichaoua</option><option>Laâyoune</option><option>Dakhla</option><option>Guelmim</option><option>Tan-Tan</option>
+            </optgroup>
+            <optgroup label="Livraison">
+              <option>Livraison à domicile (Casablanca)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="clientName">Votre nom</label>
+          <input type="text" id="clientName" placeholder="Nom et prénom" required>
+        </div>
+        <div>
+          <label for="clientPhone">Téléphone (optionnel)</label>
+          <input type="tel" id="clientPhone" placeholder="+212 6…">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="note">Message (optionnel)</label>
+        <textarea id="note" rows="3" placeholder="Heure exacte, besoin spécifique, etc."></textarea>
+      </div>
+
+      <div class="price-summary" id="priceSummary" aria-live="polite">
+        <div class="price-summary-label">
+          <strong>Prix estimé</strong>
+          <span id="priceBreakdown">Sélectionnez vos dates</span>
+        </div>
+        <div class="price-summary-total" id="priceTotal">—</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="cancelBtn">Fermer</button>
+        <button class="btn primary" id="sendBtn">Envoyer sur WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+<div class="rate-backdrop" id="rateBackdrop">
+<div class="rate-modal" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
+<h3 id="rateTitle">Merci ! Laissez un avis ⭐</h3>
+<p style="color:#cfcfcf;margin:0 0 6px">Votre retour apparaît (après actualisation) dans la page d’accueil.</p>
+<div class="stars" id="rateStars" aria-label="Note en étoiles">
+<span class="star" data-v="1">★</span>
+<span class="star" data-v="2">★</span>
+<span class="star" data-v="3">★</span>
+<span class="star" data-v="4">★</span>
+<span class="star" data-v="5">★</span>
+</div>
+<label for="rateName" style="font-size:14px;color:#dcdcdc;display:block;margin:8px 0 6px">Votre nom</label>
+<input id="rateName" type="text" placeholder="Ex : Yassine" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2b2b2b;background:#101010;color:#f3f3f3">
+
+
+<label for="rateComment" style="font-size:14px;color:#dcdcdc;display:block;margin:10px 0 6px">Commentaire</label>
+<textarea id="rateComment" rows="3" placeholder="Service top, livraison aéroport à l’heure, etc." style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2b2b2b;background:#101010;color:#f3f3f3"></textarea>
+
+
+<div class="rate-actions">
+<button class="btn" id="rateCancel">Plus tard</button>
+<button class="btn primary" id="rateSave">Publier</button>
+</div>
+</div>
+</div>
+
+<script>
+  // Utils
+  function getQueryParam(name){ try{ return new URLSearchParams(window.location.search).get(name);}catch(e){return null;} }
+  function toIsoDate(d){
+    const y=d.getFullYear();
+    const m=String(d.getMonth()+1).padStart(2,'0');
+    const day=String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+  function parseIsoDateUTC(str){
+    if(!str) return null;
+    const parts=str.split('-').map(Number);
+    if(parts.length!==3 || parts.some(Number.isNaN)) return null;
+    return Date.UTC(parts[0], parts[1]-1, parts[2]);
+  }
+  function formatAmount(amount){
+    return `${new Intl.NumberFormat('fr-FR').format(amount)} DH`;
+  }
+
+  // Config
+  const PHONE='212666255730';
+  const brandLogos={
+    'Hyundai':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/hyundai.svg',
+    'Dacia':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dacia.svg',
+    'Peugeot':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/peugeot.svg',
+    'Opel':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/opel.svg',
+    'Mercedes':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mercedes.svg',
+    'SEAT':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/seat.svg',
+    'Cupra':'image/cupra.svg',
+    'Volkswagen':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/volkswagen.svg',
+    'Renault':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/renault.svg'};
+
+  // Catalogue
+  const cars=[
+    { id:'duster', brand:'Dacia', name:'Duster', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/duster1.jpg'},
+    { id:'logan', brand:'Dacia', name:'Logan', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Logan.jpg'},
+    { id:'sandero-step', brand:'Dacia', name:'Sandero STEPWAY', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/Dacia Sandero STEPWAY.jpg'},
+    { id:'sandero', brand:'Dacia', name:'Sandero', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Sandero.jpg'},
+
+    { id:'creta', brand:'Hyundai', name:'CRETA', fuel:'Essence', gear:'Automatique', price:420, img:'image/creta8.jpeg' },
+    { id:'accent', brand:'Hyundai', name:'ACCENT', fuel:'Essence', gear:'Automatique', price:320, img:'image/ACCENT.jpg' },
+    { id:'i20', brand:'Hyundai', name:'I20', fuel:'Essence', gear:'Automatique', price:300, img:'image/I20.jpg' },
+    { id:'tucson', brand:'Hyundai', name:'TUCSON', fuel:'Essence', gear:'Automatique', price:550, img:'image/TUCSON.jpg' },
+
+    { id:'aclass', brand:'Mercedes', name:'A-Class', fuel:'Diesel', gear:'Automatique', price:850, img:'image/CLASS A.jpg' },
+
+    { id:'clio5', brand:'Renault', name:'CLIO 5', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/clio5.jpg' },
+    { id:'clio6', brand:'Renault', name:'CLIO 6', fuel:'Essence', gear:'Manuelle', price:300, img:'image/clio6.jpg' },
+    { id:'kardian', brand:'Renault', name:'KARDIAN', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/KARDIAN.jpg' },
+
+    { id:'g8', brand:'Volkswagen', name:'Golf 8', fuel:'Diesel', gear:'Automatique', price:550, img:'image/GOLF 8.jpg' },
+    { id:'troc', brand:'Volkswagen', name:'T-ROC', fuel:'Diesel', gear:'Automatique', price:600, img:'image/T6ROC.jpg' },
+
+    { id:'corsa', brand:'Opel', name:'CORSA', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/CORSA.jpg' },
+    { id:'astra', brand:'Opel', name:'ASTRA', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/ASTRA.jpg' },
+    { id:'mokka', brand:'Opel', name:'MOKKA', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/MOKKA.jpg' },
+
+    { id:'ibiza', brand:'SEAT', name:'IBIZA', fuel:'Essence', gear:'Automatique', price:300, img:'image/IBIZA.jpg' },
+
+    { id:'lion', brand:'Cupra', name:'LION', fuel:'Diesel', gear:'Automatique', price:650, img:'image/LION.jpg' },
+    { id:'formentor', brand:'Cupra', name:'Formentor', fuel:'Diesel', gear:'Automatique', price:750, img:'image/FORMENTOR.jpg' },
+
+    { id:'p208', brand:'Peugeot', name:'208', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/208.jpg' },
+    { id:'p308', brand:'Peugeot', name:'308', fuel:'Diesel', gear:'Manuelle', price:400, img:'image/308.jpg' },
+    { id:'p2008', brand:'Peugeot', name:'2008', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/2008.jpg' }
+  ];
+  (function(){
+    try{
+      const extra=JSON.parse(localStorage.getItem('hazel_cars_extra')||'[]');
+      if(!Array.isArray(extra) || !extra.length) return;
+      extra.forEach(c=>{
+        cars.push({ id:c.id, brand:c.brand, name:c.name, fuel:c.fuel, gear:c.gear, price:Number(c.price)||null, img:c.img });
+      });
+    }catch(e){}
+  })();
+
+  // Canonical brand order matching index.html
+  const brandsEl=document.getElementById('brands');
+  const brandOrder=[...Object.keys(brandLogos), ...new Set(cars.map(c=>c.brand))].filter((b,i,arr)=>arr.indexOf(b)===i && brandLogos[b]);
+  let activeBrand=null;
+
+  brandOrder.forEach(b=>{
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='brand-card';
+    card.dataset.brand=b;
+    card.setAttribute('aria-label',`Voir les modèles ${b}`);
+    card.setAttribute('aria-pressed','false');
+    card.title=b;
+    card.innerHTML=`<img src="${brandLogos[b]}" alt="${b}">`;
+    card.onclick=()=> filterByBrand(activeBrand===b ? null : b);
+    brandsEl.appendChild(card);
+  });
+
+  // Cards
+  const grid=document.getElementById('carsGrid');
+  const title=document.getElementById('resultTitle');
+  const resetBrandBtn=document.getElementById('resetBrandBtn');
+
+  resetBrandBtn.addEventListener('click', ()=> filterByBrand(null));
+
+  function updateBrandUI(brand){
+    activeBrand=brand;
+    brandsEl.querySelectorAll('.brand-card').forEach(btn=>{
+      const isSelected=btn.dataset.brand===brand;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+    resetBrandBtn.style.display=brand ? 'inline-flex' : 'none';
+  }
+
+  function render(list){
+    grid.innerHTML='';
+    if(!list.length){ grid.innerHTML = `<div class="empty">Aucun véhicule disponible pour cette marque pour le moment.</div>`; return; }
+    list.forEach(c=>{
+      const el=document.createElement('article'); el.className='card';
+      const priceLabel=c.price ? `À partir de ${formatAmount(c.price)}/jour` : 'Tarif sur demande';
+      el.innerHTML=`
+        <div class="card-media"><img src="${c.img}" alt="${c.brand} ${c.name}" loading="lazy"></div>
+        <div class="card-body">
+          <div class="car-title">
+            <strong>${c.brand} ${c.name}</strong>
+            <span class="price-badge">${priceLabel}</span>
+          </div>
+          <div class="meta"><span>${c.fuel}</span> • <span>${c.gear}</span> • <span>Livraison aéroport</span></div>
+          <div class="actions">
+            <button type="button" class="btn primary reserve-btn" data-id="${c.id}">Réserver</button>
+          </div>
+        </div>`;
+      grid.appendChild(el);
+    });
+    document.querySelectorAll('.reserve-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const car=cars.find(item=>item.id===btn.dataset.id);
+        if(car) openModal(car);
+      });
+    });
+  }
+
+  function filterByBrand(brand){
+    const normalized=brand ? brandOrder.find(b=>b.toLowerCase()===brand.toLowerCase()) || brand : null;
+    updateBrandUI(normalized);
+    title.textContent = normalized ? `Voitures disponibles — ${normalized}` : 'Toutes les voitures';
+    const list = normalized ? cars.filter(c=>c.brand===normalized) : cars;
+    render(list);
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const urlBrand=getQueryParam('brand');
+    filterByBrand(urlBrand ? urlBrand.trim() : null);
+  });
+
+  // Modal
+  const modal=document.getElementById('reserveModal');
+  const carNameEl=document.getElementById('carName');
+  const dateStart=document.getElementById('dateStart');
+  const dateEnd=document.getElementById('dateEnd');
+  const carGearText=document.getElementById('carGearText');
+  const carFuelText=document.getElementById('carFuelText');
+  const carDailyPriceBadge=document.getElementById('carDailyPriceBadge');
+  const priceSummary=document.getElementById('priceSummary');
+  const priceBreakdown=document.getElementById('priceBreakdown');
+  const priceTotal=document.getElementById('priceTotal');
+  const pickup=document.getElementById('pickup');
+  const dropoff=document.getElementById('dropoff');
+  const clientName=document.getElementById('clientName');
+  const clientPhone=document.getElementById('clientPhone');
+  const note=document.getElementById('note');
+
+  let selectedCar=null;
+
+  function computeEstimate(){
+    const startMs=parseIsoDateUTC(dateStart.value);
+    const endMs=parseIsoDateUTC(dateEnd.value);
+    if(startMs===null || endMs===null) return { valid:false, message:'Sélectionnez vos dates' };
+    const diffDays=Math.round((endMs-startMs)/86400000);
+    if(diffDays<0) return { valid:false, message:'La date de fin doit être postérieure à la date de début' };
+    const days=Math.max(1, diffDays);
+    const daily=selectedCar && selectedCar.price ? selectedCar.price : null;
+    const total=daily ? days*daily : null;
+    return { valid:true, days, diffDays, daily, total };
+  }
+
+  function updateEstimate(){
+    const est=computeEstimate();
+    if(!est.valid){
+      priceSummary.classList.add('is-error');
+      priceBreakdown.textContent=est.message;
+      priceTotal.textContent='Dates invalides';
+      return est;
+    }
+    priceSummary.classList.remove('is-error');
+    const dayWord=est.days>1 ? 'jours' : 'jour';
+    const sameDayNote=est.diffDays===0 ? ' (minimum 1 jour)' : '';
+    if(est.total!==null){
+      priceBreakdown.textContent=`${est.days} ${dayWord}${sameDayNote} × ${formatAmount(est.daily)}/jour`;
+      priceTotal.textContent=formatAmount(est.total);
+    }else{
+      priceBreakdown.textContent=`Durée : ${est.days} ${dayWord}${sameDayNote}`;
+      priceTotal.textContent='Sur devis';
+    }
+    return est;
+  }
+
+  dateStart.addEventListener('change', ()=>{
+    if(dateStart.value){
+      dateEnd.min=dateStart.value;
+    }
+    updateEstimate();
+  });
+  dateEnd.addEventListener('change', updateEstimate);
+  dateStart.addEventListener('input', updateEstimate);
+  dateEnd.addEventListener('input', updateEstimate);
+
+  function openModal(car){
+    selectedCar=car;
+    carNameEl.textContent=`${car.brand} ${car.name}`;
+    const today=new Date();
+    const tomorrow=new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
+    const todayIso=toIsoDate(today);
+    const tomorrowIso=toIsoDate(tomorrow);
+    dateStart.min=todayIso;
+    dateEnd.min=todayIso;
+    dateStart.value=todayIso;
+    dateEnd.value=tomorrowIso;
+
+    carGearText.textContent=car.gear || '—';
+    carFuelText.textContent=car.fuel || '—';
+    carDailyPriceBadge.textContent=car.price ? `${formatAmount(car.price)}/jour` : 'Sur devis';
+
+    pickup.value=''; dropoff.value=''; clientName.value=''; clientPhone.value=''; note.value='';
+    updateEstimate();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+  document.getElementById('sendBtn').addEventListener('click', ()=>{
+    if(!dateStart.value || !dateEnd.value || !pickup.value || !dropoff.value || !clientName.value.trim()){
+      alert('Merci de compléter : dates, lieux et votre nom.');
+      return;
+    }
+    const est=updateEstimate();
+    if(!est.valid){
+      alert(est.message);
+      return;
+    }
+    const dayWord=est.days>1 ? 'jours' : 'jour';
+    const priceLine=est.total!==null
+      ? `• Prix estimé : ${formatAmount(est.total)} (${formatAmount(est.daily)}/jour)`
+      : `• Prix estimé : Sur devis`;
+    const msg = [
+      `Bonjour, je souhaite réserver :`,
+      `• Véhicule : ${carNameEl.textContent}`,
+      `• Boîte : ${selectedCar ? selectedCar.gear : '—'} — Carburant : ${selectedCar ? selectedCar.fuel : '—'}`,
+      `• Dates : du ${dateStart.value.split('-').reverse().join('/')} au ${dateEnd.value.split('-').reverse().join('/')}`,
+      `• Durée : ${est.days} ${dayWord}`,
+      priceLine,
+      `• Retrait : ${pickup.value}`,
+      `• Retour : ${dropoff.value}`,
+      `• Nom : ${clientName.value.trim()}`,
+      clientPhone.value.trim() ? `• Téléphone : ${clientPhone.value.trim()}` : null,
+      note.value.trim() ? `• Notes : ${note.value.trim()}` : null
+    ].filter(Boolean).join('\n');
+    const url=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+    window.open(url,'_blank','noopener');
+    closeModal();
+  });
+
+  // ==== Avis après envoi WhatsApp ====
+const rateBackdrop=document.getElementById('rateBackdrop');
+const rateStars=document.getElementById('rateStars');
+const rateName=document.getElementById('rateName');
+const rateComment=document.getElementById('rateComment');
+const rateCancel=document.getElementById('rateCancel');
+const rateSave=document.getElementById('rateSave');
+let chosen=5;
+
+function openRate(){
+if(sessionStorage.getItem('hz_review_done')==='1') return;
+rateBackdrop.style.display='flex';
+}
+function closeRate(){ rateBackdrop.style.display='none'; }
+
+rateStars.addEventListener('click', (e)=>{
+const v=e.target.dataset.v; if(!v) return; chosen=+v;
+[...rateStars.querySelectorAll('.star')].forEach(s=>{
+s.classList.toggle('on', +s.dataset.v<=chosen);
+});
+});
+
+rateCancel.addEventListener('click', closeRate);
+rateBackdrop.addEventListener('click', (e)=>{ if(e.target===rateBackdrop) closeRate(); });
+
+rateSave.addEventListener('click', ()=>{
+const name=(rateName.value||'Client').trim();
+const comment=(rateComment.value||'').trim();
+const item={ name, rating:chosen, comment, date:new Date().toISOString() };
+const key='hazel_reviews';
+const list=JSON.parse(localStorage.getItem(key)||'[]');
+list.unshift(item);
+localStorage.setItem(key, JSON.stringify(list.slice(0,100)));
+sessionStorage.setItem('hz_review_done','1');
+closeRate();
+alert('Merci ! Votre avis sera visible sur la page d’accueil.');
+});
+</script>
+</body>
+</html>
