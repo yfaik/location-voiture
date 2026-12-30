@@ -53,7 +53,11 @@
     .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
     .car-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
-    .meta{color:var(--txt-d);font-size:14px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .badge-sm{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
+    .badge-sm svg{width:13px;height:13px;color:var(--rouge2);flex-shrink:0}
+    .badge-sm svg.ico-essence,.spec-chip svg.ico-essence{color:#ff785a}
+    .meta{color:var(--txt-d);font-size:13.5px;margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#151515;color:var(--txt);cursor:pointer;font-family:inherit;font-size:14px;transition:background .18s,border-color .18s,box-shadow .18s}
     .btn:hover{background:#1c1c20;border-color:rgba(255,255,255,.18)}
@@ -68,6 +72,7 @@
     @media(max-width:559px){.modal{padding:18px}}
     .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
     .modal-head h3{margin:0;font-size:19px}
+    .modal-head-badges{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
     .form-row{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
     .modal-head + .form-row{margin-top:0}
     @media(min-width:560px){.form-row{grid-template-columns:1fr 1fr}}
@@ -77,7 +82,8 @@
     input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(255,59,48,.75);box-shadow:0 0 0 3px rgba(225,6,0,.15)}
     .spec-value{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#f3f3f3;font-size:14px;display:flex;align-items:center;gap:10px}
     .spec-chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#fff}
-    .spec-chip svg{width:16px;height:16px;color:var(--rouge2);flex-shrink:0}
+    .spec-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .spec-chip svg{width:16px;height:16px;color:var(--rouge2);display:block;flex-shrink:0}
     .spec-pill{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;font-weight:700;white-space:nowrap}
     .price-summary{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(225,6,0,.13),rgba(255,255,255,.02));border:1px solid rgba(225,6,0,.35);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .price-summary.is-error{background:rgba(255,59,48,.12);border-color:rgba(255,59,48,.55)}
@@ -123,7 +129,10 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <h3 id="modalTitle">Réserver — <span id="carName">Voiture</span></h3>
-        <span class="spec-pill" id="carDailyPriceBadge">—</span>
+        <div class="modal-head-badges">
+          <span class="badge-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg><span>Toutes options</span></span>
+          <span class="spec-pill" id="carDailyPriceBadge">—</span>
+        </div>
       </div>
 
       <div class="form-row">
@@ -142,7 +151,7 @@
           <label>Boîte</label>
           <div class="spec-value">
             <span class="spec-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/><path d="M18 8v3a2 2 0 0 1-2 2H6"/></svg>
+              <span class="spec-icon" id="carGearIcon" aria-hidden="true"></span>
               <span id="carGearText">—</span>
             </span>
           </div>
@@ -151,7 +160,7 @@
           <label>Carburant</label>
           <div class="spec-value">
             <span class="spec-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M15 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2"/><path d="M6 12h6"/><path d="M2 22h14"/></svg>
+              <span class="spec-icon" id="carFuelIcon" aria-hidden="true"></span>
               <span id="carFuelText">—</span>
             </span>
           </div>
@@ -304,37 +313,53 @@
     'Volkswagen':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/volkswagen.svg',
     'Renault':'https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/renault.svg'};
 
-  // Catalogue
+  function getGearIconSvg(gear){
+    if(/auto/i.test(gear||'')){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 16.5L12 7.5l3 9"/><path d="M9.9 14h4.2"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5.5v13"/><path d="M12 5.5v13"/><path d="M18 5.5V12H6"/><circle cx="6" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
+  }
+
+  function getFuelIconSvg(fuel){
+    if(/essence/i.test(fuel||'')){
+      return '<svg class="ico-essence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C12 2.5 5.5 9.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>';
+    }
+    return '<svg class="ico-diesel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M14 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2v0a2 2 0 0 0 2-2V9.5L19.5 7"/><path d="M6.5 7.5h4"/><path d="M2 22h13"/></svg>';
+  }
+
+  const OPTIONS_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
+
+  // Catalogue (Tucson #1, Clio 5 #2, 208 #3, Duster #4, Creta #5, Accent #6, then remaining vehicles)
   const cars=[
+    { id:'tucson', brand:'Hyundai', name:'TUCSON', fuel:'Essence', gear:'Automatique', price:550, img:'image/TUCSON.jpg' },
+    { id:'clio5', brand:'Renault', name:'CLIO 5', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/clio5.jpg' },
+    { id:'p208', brand:'Peugeot', name:'208', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/208.jpg' },
     { id:'duster', brand:'Dacia', name:'Duster', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/duster1.jpg'},
+
+    { id:'creta', brand:'Hyundai', name:'CRETA', fuel:'Essence', gear:'Automatique', price:420, img:'image/creta8.jpeg' },
+    { id:'accent', brand:'Hyundai', name:'ACCENT', fuel:'Essence', gear:'Automatique', price:320, img:'image/ACCENT.jpg' },
+    { id:'corsa', brand:'Opel', name:'CORSA', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/CORSA.jpg' },
+    { id:'aclass', brand:'Mercedes', name:'A-Class', fuel:'Diesel', gear:'Automatique', price:850, img:'image/CLASS A.jpg' },
+    { id:'ibiza', brand:'SEAT', name:'IBIZA', fuel:'Essence', gear:'Automatique', price:300, img:'image/IBIZA.jpg' },
+    { id:'g8', brand:'Volkswagen', name:'Golf 8', fuel:'Diesel', gear:'Automatique', price:550, img:'image/GOLF 8.jpg' },
+
     { id:'logan', brand:'Dacia', name:'Logan', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Logan.jpg'},
     { id:'sandero-step', brand:'Dacia', name:'Sandero STEPWAY', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/Dacia Sandero STEPWAY.jpg'},
     { id:'sandero', brand:'Dacia', name:'Sandero', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Sandero.jpg'},
 
-    { id:'creta', brand:'Hyundai', name:'CRETA', fuel:'Essence', gear:'Automatique', price:420, img:'image/creta8.jpeg' },
-    { id:'accent', brand:'Hyundai', name:'ACCENT', fuel:'Essence', gear:'Automatique', price:320, img:'image/ACCENT.jpg' },
     { id:'i20', brand:'Hyundai', name:'I20', fuel:'Essence', gear:'Automatique', price:300, img:'image/I20.jpg' },
-    { id:'tucson', brand:'Hyundai', name:'TUCSON', fuel:'Essence', gear:'Automatique', price:550, img:'image/TUCSON.jpg' },
 
-    { id:'aclass', brand:'Mercedes', name:'A-Class', fuel:'Diesel', gear:'Automatique', price:850, img:'image/CLASS A.jpg' },
-
-    { id:'clio5', brand:'Renault', name:'CLIO 5', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/clio5.jpg' },
     { id:'clio6', brand:'Renault', name:'CLIO 6', fuel:'Essence', gear:'Manuelle', price:300, img:'image/clio6.jpg' },
     { id:'kardian', brand:'Renault', name:'KARDIAN', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/KARDIAN.jpg' },
 
-    { id:'g8', brand:'Volkswagen', name:'Golf 8', fuel:'Diesel', gear:'Automatique', price:550, img:'image/GOLF 8.jpg' },
     { id:'troc', brand:'Volkswagen', name:'T-ROC', fuel:'Diesel', gear:'Automatique', price:600, img:'image/T6ROC.jpg' },
 
-    { id:'corsa', brand:'Opel', name:'CORSA', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/CORSA.jpg' },
     { id:'astra', brand:'Opel', name:'ASTRA', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/ASTRA.jpg' },
     { id:'mokka', brand:'Opel', name:'MOKKA', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/MOKKA.jpg' },
-
-    { id:'ibiza', brand:'SEAT', name:'IBIZA', fuel:'Essence', gear:'Automatique', price:300, img:'image/IBIZA.jpg' },
 
     { id:'lion', brand:'Cupra', name:'LION', fuel:'Diesel', gear:'Automatique', price:650, img:'image/LION.jpg' },
     { id:'formentor', brand:'Cupra', name:'Formentor', fuel:'Diesel', gear:'Automatique', price:750, img:'image/FORMENTOR.jpg' },
 
-    { id:'p208', brand:'Peugeot', name:'208', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/208.jpg' },
     { id:'p308', brand:'Peugeot', name:'308', fuel:'Diesel', gear:'Manuelle', price:400, img:'image/308.jpg' },
     { id:'p2008', brand:'Peugeot', name:'2008', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/2008.jpg' }
   ];
@@ -396,7 +421,8 @@
             <strong>${c.brand} ${c.name}</strong>
             <span class="price-badge">${priceLabel}</span>
           </div>
-          <div class="meta"><span>${c.fuel}</span> • <span>${c.gear}</span> • <span>Livraison aéroport</span></div>
+          <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
+          <div class="meta">Livraison aéroport disponible</div>
           <div class="actions">
             <button type="button" class="btn primary reserve-btn" data-id="${c.id}">Réserver</button>
           </div>
@@ -429,7 +455,9 @@
   const carNameEl=document.getElementById('carName');
   const dateStart=document.getElementById('dateStart');
   const dateEnd=document.getElementById('dateEnd');
+  const carGearIcon=document.getElementById('carGearIcon');
   const carGearText=document.getElementById('carGearText');
+  const carFuelIcon=document.getElementById('carFuelIcon');
   const carFuelText=document.getElementById('carFuelText');
   const carDailyPriceBadge=document.getElementById('carDailyPriceBadge');
   const priceSummary=document.getElementById('priceSummary');
@@ -498,7 +526,9 @@
     dateStart.value=todayIso;
     dateEnd.value=tomorrowIso;
 
+    carGearIcon.innerHTML=getGearIconSvg(car.gear);
     carGearText.textContent=car.gear || '—';
+    carFuelIcon.innerHTML=getFuelIconSvg(car.fuel);
     carFuelText.textContent=car.fuel || '—';
     carDailyPriceBadge.textContent=car.price ? `${formatAmount(car.price)}/jour` : 'Sur devis';
 

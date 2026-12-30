@@ -154,7 +154,9 @@
     .car-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
     .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .badge-sm{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
+    .badge-sm{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
+    .badge-sm svg{width:13px;height:13px;color:var(--rouge2);flex-shrink:0}
+    .badge-sm svg.ico-essence{color:#ff785a}
     .actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;font-size:14px;font-weight:600;flex:1;transition:background .18s,border-color .18s}
     .btn:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
@@ -476,16 +478,32 @@
     brandsEl.appendChild(a);
   });
 
-  // Featured cars (rates matched with reserver.html)
+  function getGearIconSvg(gear){
+    if(/auto/i.test(gear||'')){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 16.5L12 7.5l3 9"/><path d="M9.9 14h4.2"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5.5v13"/><path d="M12 5.5v13"/><path d="M18 5.5V12H6"/><circle cx="6" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="18.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></svg>';
+  }
+  function getFuelIconSvg(fuel){
+    if(/essence/i.test(fuel||'')){
+      return '<svg class="ico-essence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C12 2.5 5.5 9.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>';
+    }
+    return '<svg class="ico-diesel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M14 10h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2v0a2 2 0 0 0 2-2V9.5L19.5 7"/><path d="M6.5 7.5h4"/><path d="M2 22h13"/></svg>';
+  }
+  const OPTIONS_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
+
+  // Featured cars (rates matched with reserver.html; Tucson #1, Clio 5 #2, 208 #3, Duster #4, Creta #5, Accent #6)
   const featuredCars=[
-    { brand:'Hyundai', name:'CRETA',   img:'image/creta8.jpeg',  fuel:'Essence', gear:'Automatique', price:420 },
-    { brand:'Dacia',   name:'DUSTER',  img:'image/duster1.jpg',  fuel:'Diesel',  gear:'Manuelle',    price:380 },
-    { brand:'Peugeot', name:'208',     img:'image/208.jpg',      fuel:'Diesel',  gear:'Manuelle',    price:280 },
-    { brand:'Opel',    name:'CORSA',   img:'image/CORSA.jpg',    fuel:'Diesel',  gear:'Manuelle',    price:280 },
-    { brand:'Mercedes',name:'Class-A', img:'image/CLASS A.jpg',  fuel:'Diesel',  gear:'Automatique', price:850 },
-    { brand:'SEAT',    name:'IBIZA',   img:'image/IBIZA.jpg',    fuel:'Essence', gear:'Automatique', price:300 },
-    { brand:'Volkswagen',name:'Golf 8',img:'image/GOLF 8.jpg',   fuel:'Diesel',  gear:'Automatique', price:550 },
-    { brand:'Renault', name:'CLIO 5',  img:'image/clio5.jpg',    fuel:'Diesel',  gear:'Manuelle',    price:280 }
+    { brand:'Hyundai',    name:'TUCSON',  img:'image/TUCSON.jpg',  fuel:'Essence', gear:'Automatique', price:550 },
+    { brand:'Renault',    name:'CLIO 5',  img:'image/clio5.jpg',   fuel:'Diesel',  gear:'Manuelle',    price:280 },
+    { brand:'Peugeot',    name:'208',     img:'image/208.jpg',     fuel:'Diesel',  gear:'Manuelle',    price:280 },
+    { brand:'Dacia',      name:'DUSTER',  img:'image/duster1.jpg', fuel:'Diesel',  gear:'Manuelle',    price:380 },
+    { brand:'Hyundai',    name:'CRETA',   img:'image/creta8.jpeg', fuel:'Essence', gear:'Automatique', price:420 },
+    { brand:'Hyundai',    name:'ACCENT',  img:'image/ACCENT.jpg',  fuel:'Essence', gear:'Automatique', price:320 },
+    { brand:'Opel',       name:'CORSA',   img:'image/CORSA.jpg',   fuel:'Diesel',  gear:'Manuelle',    price:280 },
+    { brand:'Mercedes',   name:'Class-A', img:'image/CLASS A.jpg', fuel:'Diesel',  gear:'Automatique', price:850 },
+    { brand:'SEAT',       name:'IBIZA',   img:'image/IBIZA.jpg',   fuel:'Essence', gear:'Automatique', price:300 },
+    { brand:'Volkswagen', name:'Golf 8',  img:'image/GOLF 8.jpg',  fuel:'Diesel',  gear:'Automatique', price:550 }
   ];
   const featuredGrid=document.getElementById('featuredGrid');
   function renderFeatured(list){
@@ -499,7 +517,7 @@
             <strong>${c.brand} ${c.name}</strong>
             <span class="price-badge">À partir de ${c.price} DH/jour</span>
           </div>
-          <div class="badges"><span class="badge-sm">${c.gear}</span><span class="badge-sm">${c.fuel}</span><span class="badge-sm">Toutes options</span></div>
+          <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
           <div class="actions">
             <a class="btn" href="reserver.html?brand=${encodeURIComponent(c.brand)}">Voir modèles</a>
             <a class="btn primary" href="https://wa.me/212666255730?text=${encodeURIComponent('Bonjour, je veux réserver '+c.brand+' '+c.name)}" target="_blank" rel="noopener">Réserver</a>
