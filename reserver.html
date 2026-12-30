@@ -20,11 +20,15 @@
     a{color:inherit;text-decoration:none}
     .container{width:min(1200px,92%);margin:0 auto}
     header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-    .logo{width:38px;height:38px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 20px rgba(255,255,255,.12),0 8px 16px rgba(225,6,0,.25)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .logo{width:40px;height:40px;border-radius:11px;overflow:hidden;flex-shrink:0;box-shadow:inset 0 0 20px rgba(255,255,255,.12),0 8px 16px rgba(225,6,0,.25)}
     .logo img{width:100%;height:100%;object-fit:cover}
-    .cta{background:linear-gradient(180deg,var(--rouge2),var(--rouge));padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 22px rgba(225,6,0,.35)}
+    .brand-text{display:flex;flex-direction:column;justify-content:center;line-height:1.15;min-width:0}
+    .brand-name{font-weight:800;font-size:15.5px;letter-spacing:.04em;color:var(--txt);white-space:nowrap}
+    .brand-sub{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-d);margin-top:2px;white-space:nowrap}
+    .cta{background:linear-gradient(180deg,var(--rouge2),var(--rouge));padding:10px 16px;border-radius:999px;font-weight:700;box-shadow:0 8px 22px rgba(225,6,0,.35);white-space:nowrap}
+    @media(max-width:440px){.brand-name{font-size:14px}.brand-sub{font-size:9.5px;letter-spacing:.09em}.cta{padding:8px 12px;font-size:13px}}
     h1{font-size:clamp(22px,5vw,38px);margin:18px 0 6px}
     p.lead{color:var(--txt-d);margin:0 0 14px}
 
@@ -107,7 +111,13 @@
 <body>
   <header>
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Retour à l'accueil"><div class="logo"><img src="image/logo2.jpeg" alt="Logo HAZEL CAR"></div><span>HAZEL CAR</span></a>
+      <a href="index.html" class="brand" aria-label="HAZEL CAR — Location de voiture, retour à l'accueil">
+        <div class="logo"><img src="image/logo2.jpeg" alt="Logo HAZEL CAR" width="40" height="40"></div>
+        <div class="brand-text">
+          <span class="brand-name">HAZEL CAR</span>
+          <span class="brand-sub">Location de voiture</span>
+        </div>
+      </a>
       <a class="cta" href="index.html">← Retour au site</a>
     </div>
   </header>
@@ -344,7 +354,6 @@
     { id:'g8', brand:'Volkswagen', name:'Golf 8', fuel:'Diesel', gear:'Automatique', price:550, img:'image/GOLF 8.jpg' },
 
     { id:'logan', brand:'Dacia', name:'Logan', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Logan.jpg'},
-    { id:'sandero-step', brand:'Dacia', name:'Sandero STEPWAY', fuel:'Diesel', gear:'Manuelle', price:280, img:'image/Dacia Sandero STEPWAY.jpg'},
     { id:'sandero', brand:'Dacia', name:'Sandero', fuel:'Diesel', gear:'Manuelle', price:250, img:'image/Dacia Sandero.jpg'},
 
     { id:'i20', brand:'Hyundai', name:'I20', fuel:'Essence', gear:'Automatique', price:300, img:'image/I20.jpg' },
@@ -360,8 +369,7 @@
     { id:'lion', brand:'Cupra', name:'LION', fuel:'Diesel', gear:'Automatique', price:650, img:'image/LION.jpg' },
     { id:'formentor', brand:'Cupra', name:'Formentor', fuel:'Diesel', gear:'Automatique', price:750, img:'image/FORMENTOR.jpg' },
 
-    { id:'p308', brand:'Peugeot', name:'308', fuel:'Diesel', gear:'Manuelle', price:400, img:'image/308.jpg' },
-    { id:'p2008', brand:'Peugeot', name:'2008', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/2008.jpg' }
+    { id:'p308', brand:'Peugeot', name:'308', fuel:'Diesel', gear:'Manuelle', price:400, img:'image/308.jpg' }
   ];
   (function(){
     try{

@@ -84,10 +84,14 @@
     section[id]{scroll-margin-top:72px}
 
     header{position:sticky;top:0;z-index:60;backdrop-filter:saturate(120%) blur(12px);background:rgba(11,11,12,.72);border-bottom:1px solid var(--line)}
-    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-    .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 20px rgba(255,255,255,.08),0 8px 18px rgba(225,6,0,.25)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;box-shadow:inset 0 0 20px rgba(255,255,255,.08),0 8px 18px rgba(225,6,0,.25)}
     .logo img{width:100%;height:100%;object-fit:cover}
+    .brand-text{display:flex;flex-direction:column;justify-content:center;line-height:1.15;min-width:0}
+    .brand-name{font-weight:800;font-size:15.5px;letter-spacing:.04em;color:var(--txt);white-space:nowrap}
+    .brand-sub{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-d);margin-top:2px;white-space:nowrap}
+    @media(max-width:440px){.brand-name{font-size:14px}.brand-sub{font-size:9.5px;letter-spacing:.09em}}
     .nav-links{display:flex;gap:2px}
     .nav-links a{padding:10px 12px;border-radius:12px;border:1px solid transparent;position:relative}
     .nav-links a.active{background:rgba(255,255,255,.04);border-color:var(--line)}
@@ -220,11 +224,14 @@
 <body>
 <header>
   <div class="container header-inner">
-    <a href="#accueil" class="brand" aria-label="HAZEL CAR — Accueil">
+    <a href="#accueil" class="brand" aria-label="HAZEL CAR — Location de voiture">
       <div class="logo">
         <img src="image/logo2.jpeg" alt="Logo HAZEL CAR" width="42" height="42" decoding="async" fetchpriority="high">
       </div>
-      <span>HAZEL CAR</span>
+      <div class="brand-text">
+        <span class="brand-name">HAZEL CAR</span>
+        <span class="brand-sub">Location de voiture</span>
+      </div>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#accueil" class="active">Accueil</a>
