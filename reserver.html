@@ -56,7 +56,9 @@
     .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:radial-gradient(ellipse at center,rgba(12,12,14,0) 48%,rgba(12,12,14,.42) 84%,rgba(20,20,22,.78) 100%),linear-gradient(180deg,rgba(11,11,12,.22) 0%,rgba(11,11,12,0) 24%,rgba(11,11,12,0) 68%,rgba(20,20,22,.88) 100%)}
     .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
     .car-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .car-title strong{text-transform:uppercase;letter-spacing:.02em}
+    .price-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .price-eur{font-weight:500;color:#e7b8b8;opacity:.9}
     .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .badge-sm{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
     .badge-sm svg{width:13px;height:13px;color:var(--rouge2);flex-shrink:0}
@@ -76,6 +78,7 @@
     @media(max-width:559px){.modal{padding:18px}}
     .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
     .modal-head h3{margin:0;font-size:19px}
+    #carName{text-transform:uppercase}
     .modal-head-badges{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
     .form-row{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
     .modal-head + .form-row{margin-top:0}
@@ -93,7 +96,8 @@
     .price-summary.is-error{background:rgba(255,59,48,.12);border-color:rgba(255,59,48,.55)}
     .price-summary-label{font-size:13px;color:var(--txt-d)}
     .price-summary-label strong{display:block;font-size:14px;color:var(--txt);margin-bottom:2px}
-    .price-summary-total{font-size:20px;font-weight:800;color:#fff;text-align:right}
+    .price-summary-total{font-size:20px;font-weight:800;color:#fff;text-align:right;line-height:1.2}
+    .price-total-eur{display:block;font-size:12.5px;font-weight:600;color:#e4bdbd;margin-top:2px}
     .price-summary.is-error .price-summary-total{font-size:13px;font-weight:600;color:#ffb4ae}
     .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
     :focus-visible{outline:2px solid var(--rouge2);outline-offset:3px}
@@ -306,8 +310,18 @@
     if(parts.length!==3 || parts.some(Number.isNaN)) return null;
     return Date.UTC(parts[0], parts[1]-1, parts[2]);
   }
+  const EUR_RATE=10.8;
+  function toEur(amount){
+    return Math.round(amount/EUR_RATE);
+  }
   function formatAmount(amount){
     return `${new Intl.NumberFormat('fr-FR').format(amount)} DH`;
+  }
+  function formatEur(amount){
+    return `${new Intl.NumberFormat('fr-FR').format(toEur(amount))} €`;
+  }
+  function formatCarTitle(car){
+    return `${car.brand} ${car.name}`.toUpperCase();
   }
 
   // Config
@@ -417,14 +431,17 @@
     grid.innerHTML='';
     if(!list.length){ grid.innerHTML = `<div class="empty">Aucun véhicule disponible pour cette marque pour le moment.</div>`; return; }
     list.forEach(c=>{
+      const fullTitle=formatCarTitle(c);
       const el=document.createElement('article'); el.className='card';
-      const priceLabel=c.price ? `À partir de ${formatAmount(c.price)}/jour` : 'Tarif sur demande';
+      const priceHtml=c.price
+        ? `À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(~${formatEur(c.price)})</span>`
+        : 'Tarif sur demande';
       el.innerHTML=`
-        <div class="card-media"><img src="${c.img}" alt="${c.brand} ${c.name}" loading="lazy"></div>
+        <div class="card-media"><img src="${c.img}" alt="${fullTitle}" loading="lazy"></div>
         <div class="card-body">
           <div class="car-title">
-            <strong>${c.brand} ${c.name}</strong>
-            <span class="price-badge">${priceLabel}</span>
+            <strong>${fullTitle}</strong>
+            <span class="price-badge">${priceHtml}</span>
           </div>
           <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
           <div class="meta">Livraison aéroport disponible</div>
@@ -500,8 +517,8 @@
     const dayWord=est.days>1 ? 'jours' : 'jour';
     const sameDayNote=est.diffDays===0 ? ' (minimum 1 jour)' : '';
     if(est.total!==null){
-      priceBreakdown.textContent=`${est.days} ${dayWord}${sameDayNote} × ${formatAmount(est.daily)}/jour`;
-      priceTotal.textContent=formatAmount(est.total);
+      priceBreakdown.textContent=`${est.days} ${dayWord}${sameDayNote} × ${formatAmount(est.daily)}/jour (~${formatEur(est.daily)}/jour)`;
+      priceTotal.innerHTML=`<span>${formatAmount(est.total)}</span><span class="price-total-eur">~${formatEur(est.total)}</span>`;
     }else{
       priceBreakdown.textContent=`Durée : ${est.days} ${dayWord}${sameDayNote}`;
       priceTotal.textContent='Sur devis';
@@ -521,7 +538,7 @@
 
   function openModal(car){
     selectedCar=car;
-    carNameEl.textContent=`${car.brand} ${car.name}`;
+    carNameEl.textContent=formatCarTitle(car);
     const today=new Date();
     const tomorrow=new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
     const todayIso=toIsoDate(today);
@@ -535,7 +552,9 @@
     carGearText.textContent=car.gear || '—';
     carFuelIcon.innerHTML=getFuelIconSvg(car.fuel);
     carFuelText.textContent=car.fuel || '—';
-    carDailyPriceBadge.textContent=car.price ? `${formatAmount(car.price)}/jour` : 'Sur devis';
+    carDailyPriceBadge.innerHTML=car.price
+      ? `${formatAmount(car.price)}/jour <span class="price-eur">(~${formatEur(car.price)})</span>`
+      : 'Sur devis';
 
     pickup.value=''; dropoff.value=''; clientName.value=''; clientPhone.value=''; note.value='';
     updateEstimate();
@@ -564,11 +583,11 @@
     }
     const dayWord=est.days>1 ? 'jours' : 'jour';
     const priceLine=est.total!==null
-      ? `• Prix estimé : ${formatAmount(est.total)} (${formatAmount(est.daily)}/jour)`
+      ? `• Prix estimé : ${formatAmount(est.total)} (~${formatEur(est.total)}) (${formatAmount(est.daily)}/jour · ~${formatEur(est.daily)}/jour)`
       : `• Prix estimé : Sur devis`;
     const msg = [
       `Bonjour, je souhaite réserver :`,
-      `• Véhicule : ${carNameEl.textContent}`,
+      `• Véhicule : ${selectedCar ? formatCarTitle(selectedCar) : carNameEl.textContent.toUpperCase()}`,
       `• Boîte : ${selectedCar ? selectedCar.gear : '—'} — Carburant : ${selectedCar ? selectedCar.fuel : '—'}`,
       `• Dates : du ${dateStart.value.split('-').reverse().join('/')} au ${dateEnd.value.split('-').reverse().join('/')}`,
       `• Durée : ${est.days} ${dayWord}`,

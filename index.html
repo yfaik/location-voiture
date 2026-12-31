@@ -156,7 +156,9 @@
     .card-media::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:radial-gradient(ellipse at center,rgba(12,12,14,0) 48%,rgba(12,12,14,.42) 84%,rgba(20,20,22,.78) 100%),linear-gradient(180deg,rgba(11,11,12,.22) 0%,rgba(11,11,12,0) 24%,rgba(11,11,12,0) 68%,rgba(20,20,22,.88) 100%)}
     .card-body{padding:15px 15px 16px;display:flex;flex-direction:column;flex:1}
     .car-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .price-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .car-title strong{text-transform:uppercase;letter-spacing:.02em}
+    .price-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(225,6,0,.14);border:1px solid rgba(225,6,0,.38);color:#ffdede;white-space:nowrap}
+    .price-eur{font-weight:500;color:#e7b8b8;opacity:.9}
     .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .badge-sm{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
     .badge-sm svg{width:13px;height:13px;color:var(--rouge2);flex-shrink:0}
@@ -499,15 +501,18 @@
   }
   const OPTIONS_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
 
-  // Featured cars (rates matched with reserver.html; Tucson #1, Clio 5 #2, 208 #3, Duster #4, Accent #5)
+  const EUR_RATE=10.8;
+  function toEur(dh){ return Math.round(dh/EUR_RATE); }
+  function formatAmount(dh){ return `${new Intl.NumberFormat('fr-FR').format(dh)} DH`; }
+  function formatEur(dh){ return `${new Intl.NumberFormat('fr-FR').format(toEur(dh))} €`; }
+
+  // Featured cars (rates matched with reserver.html; Dacia Duster & Mercedes Class-A hidden from home page)
   const featuredCars=[
     { brand:'Hyundai',    name:'TUCSON',  img:'image/TUCSON.jpg',  fuel:'Essence', gear:'Automatique', price:600 },
     { brand:'Renault',    name:'CLIO 5',  img:'image/clio5.jpg',   fuel:'Diesel',  gear:'Manuelle',    price:300 },
     { brand:'Peugeot',    name:'208',     img:'image/208.jpg',     fuel:'Diesel',  gear:'Manuelle',    price:300 },
-    { brand:'Dacia',      name:'DUSTER',  img:'image/duster1.jpg', fuel:'Diesel',  gear:'Manuelle',    price:380 },
     { brand:'Hyundai',    name:'ACCENT',  img:'image/ACCENT.jpg',  fuel:'Essence', gear:'Automatique', price:300 },
     { brand:'Opel',       name:'CORSA',   img:'image/CORSA.jpg',   fuel:'Diesel',  gear:'Manuelle',    price:300 },
-    { brand:'Mercedes',   name:'Class-A', img:'image/CLASS A.jpg', fuel:'Diesel',  gear:'Automatique', price:850 },
     { brand:'SEAT',       name:'IBIZA',   img:'image/IBIZA.jpg',   fuel:'Essence', gear:'Automatique', price:300 },
     { brand:'Volkswagen', name:'Golf 8',  img:'image/GOLF 8.jpg',  fuel:'Diesel',  gear:'Automatique', price:700 }
   ];
@@ -515,18 +520,19 @@
   function renderFeatured(list){
     featuredGrid.innerHTML='';
     list.forEach(c=>{
+      const fullTitle=`${c.brand} ${c.name}`.toUpperCase();
       const el=document.createElement('article'); el.className='card';
       el.innerHTML=`
-        <div class="card-media"><img src="${c.img}" alt="${c.brand} ${c.name}" loading="lazy"></div>
+        <div class="card-media"><img src="${c.img}" alt="${fullTitle}" loading="lazy"></div>
         <div class="card-body">
           <div class="car-title">
-            <strong>${c.brand} ${c.name}</strong>
-            <span class="price-badge">À partir de ${c.price} DH/jour</span>
+            <strong>${fullTitle}</strong>
+            <span class="price-badge">À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(~${formatEur(c.price)})</span></span>
           </div>
           <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
           <div class="actions">
             <a class="btn" href="reserver.html?brand=${encodeURIComponent(c.brand)}">Voir modèles</a>
-            <a class="btn primary" href="https://wa.me/212666255730?text=${encodeURIComponent('Bonjour, je veux réserver '+c.brand+' '+c.name)}" target="_blank" rel="noopener">Réserver</a>
+            <a class="btn primary" href="https://wa.me/212666255730?text=${encodeURIComponent('Bonjour, je veux réserver '+fullTitle)}" target="_blank" rel="noopener">Réserver</a>
           </div>
         </div>`;
       featuredGrid.appendChild(el);
