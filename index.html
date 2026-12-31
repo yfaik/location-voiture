@@ -61,6 +61,7 @@
     "image": "https://hazelcar.com/image/IMG_8830.PNG",
     "logo": "https://hazelcar.com/icons/logo-512.png",
     "telephone": ["+212661957035", "+212666255730", "+212668529201"],
+    "email": "hazilcar@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Casablanca", "addressCountry": "MA" },
     "areaServed": "Morocco",
     "openingHours": "Mo-Su 08:00-22:00",
@@ -144,6 +145,7 @@
     .sec-sub{margin:8px 0 0;color:var(--txt-d);font-size:15px}
     .airport-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(225,6,0,.1);border:1px solid rgba(225,6,0,.32);color:#ffdcdc;font-size:13px;font-weight:600;white-space:nowrap}
     .airport-pill svg{width:16px;height:16px;color:var(--rouge2);flex-shrink:0}
+    .airport-ico-inline{width:15px;height:15px;color:var(--rouge2);display:inline-block;vertical-align:-.18em;margin-right:5px}
     .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:18px}
     @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -213,7 +215,8 @@
     .contact-card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center}
     .contact-card h2{margin:0 0 8px}
     .contact-card p{color:var(--txt-d);margin:0 0 18px}
-    .contact-phones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 20px}
+    .contact-phones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 16px}
+    .contact-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
     .phone-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);font-size:14px;font-weight:600;transition:border-color .18s,background .18s,transform .18s}
     .phone-link:hover{border-color:var(--rouge2);background:rgba(225,6,0,.1);transform:translateY(-2px)}
     .phone-link.phone-primary{border-color:rgba(225,6,0,.4);background:rgba(225,6,0,.1)}
@@ -227,6 +230,8 @@
     .footer-phone:hover{color:var(--rouge2)}
     .footer-phone svg{width:14px;height:14px;color:var(--rouge2);flex-shrink:0}
     .footer-meta{margin:0;line-height:1.6}
+    .footer-email{color:var(--txt);text-decoration:underline;text-decoration-color:rgba(255,59,48,.45);text-underline-offset:3px;transition:color .18s}
+    .footer-email:hover{color:var(--rouge2)}
 
     .float-wa{position:fixed;right:16px;bottom:18px;z-index:80}
     .float-wa a{display:flex;align-items:center;gap:8px;background:#25D366;color:#081B0D;border-radius:999px;padding:10px 14px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3)}
@@ -269,7 +274,7 @@
     <div class="hero-content">
       <span class="badge">Location premium</span>
       <h1>Roulez l’esprit tranquille avec <span style="color:var(--rouge2)">HAZEL CAR</span></h1>
-      <p>Réservation instantanée via WhatsApp. Livraison à l’aéroport ou à domicile</p>
+      <p>Réservation instantanée via WhatsApp. <svg class="airport-ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Livraison à l’aéroport ou à domicile</p>
       <div class="hero-actions">
         <a class="hero-btn hero-btn-primary" href="reserver.html">Réserver maintenant</a>
         <a class="hero-btn hero-btn-secondary" href="#voitures">Voir nos voitures</a>
@@ -294,7 +299,7 @@
         <p class="sec-sub">Nos modèles les plus demandés, prêts au départ à Casablanca et partout au Maroc.</p>
       </div>
       <span class="airport-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
         Livraison aéroport disponible
       </span>
     </div>
@@ -330,7 +335,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <h4>Disponibilité</h4>
-          <p>Livraison à l’aéroport 24/7 et réservation instantanée via WhatsApp.</p>
+          <p><svg class="airport-ico-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Livraison à l’aéroport 24/7 et réservation instantanée via WhatsApp.</p>
         </div>
       </div>
     </div>
@@ -338,7 +343,7 @@
       <img src="image/images.jpg" alt="Range Rover Sport — HAZEL CAR Casablanca" />
       <div class="about-badge">
         <span class="about-badge-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
         </span>
         <div class="about-badge-text">
           <strong>Livraison aéroport 24/7</strong>
@@ -407,7 +412,13 @@
           <span>+212 06 68 52 92 01</span>
         </a>
       </div>
-      <a class="cta" href="https://wa.me/212666255730?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20voitures" target="_blank" rel="noopener">💬 Ouvrir WhatsApp</a>
+      <div class="contact-actions">
+        <a class="cta" href="https://wa.me/212666255730?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20voitures" target="_blank" rel="noopener">💬 Ouvrir WhatsApp</a>
+        <a class="phone-link" href="mailto:hazilcar@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>hazilcar@gmail.com</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -423,7 +434,7 @@
           <a class="footer-phone" href="tel:+212666255730"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 66 25 57 30</span></a>
           <a class="footer-phone" href="tel:+212668529201"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 68 52 92 01</span></a>
         </div>
-        <p class="footer-meta">Email: hazelcar@gmail.com<br>Adresse: Casablanca — Benslimane, Maroc</p>
+        <p class="footer-meta">Email: <a class="footer-email" href="mailto:hazilcar@gmail.com">hazilcar@gmail.com</a><br>Adresse: Casablanca — Benslimane, Maroc</p>
       </div>
       <div class="footer-col"><h4>Suivez-nous</h4>
         <p>
@@ -543,7 +554,7 @@
 
   // Featured cars (rates matched with reserver.html; Dacia Duster & Mercedes Class-A hidden from home page)
   const featuredCars=[
-    { brand:'Hyundai',    name:'TUCSON',  img:'image/TUCSON.jpg',  fuel:'Essence', gear:'Automatique', price:600 },
+    { brand:'Hyundai',    name:'TUCSON',  img:'image/TUCSON.jpg',  fuel:'Diesel',  gear:'Automatique', price:600 },
     { brand:'Renault',    name:'CLIO 5',  img:'image/clio5.jpg',   fuel:'Diesel',  gear:'Manuelle',    price:300 },
     { brand:'Peugeot',    name:'208',     img:'image/208.jpg',     fuel:'Diesel',  gear:'Manuelle',    price:300 },
     { brand:'Hyundai',    name:'ACCENT',  img:'image/ACCENT.jpg',  fuel:'Essence', gear:'Automatique', price:300 },

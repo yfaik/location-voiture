@@ -63,7 +63,8 @@
     .badge-sm{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#dcdce0}
     .badge-sm svg{width:13px;height:13px;color:var(--rouge2);flex-shrink:0}
     .badge-sm svg.ico-essence,.spec-chip svg.ico-essence{color:#ff785a}
-    .meta{color:var(--txt-d);font-size:13.5px;margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .meta{color:var(--txt-d);font-size:13.5px;margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .meta svg{width:14px;height:14px;color:var(--rouge2);flex-shrink:0}
     .actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#151515;color:var(--txt);cursor:pointer;font-family:inherit;font-size:14px;transition:background .18s,border-color .18s,box-shadow .18s}
     .btn:hover{background:#1c1c20;border-color:rgba(255,255,255,.18)}
@@ -109,6 +110,8 @@
     .footer-phone:hover{color:var(--rouge2)}
     .footer-phone svg{width:14px;height:14px;color:var(--rouge2);flex-shrink:0}
     .footer-meta{margin:0;line-height:1.6}
+    .footer-email{color:var(--txt);text-decoration:underline;text-decoration-color:rgba(255,59,48,.45);text-underline-offset:3px;transition:color .18s}
+    .footer-email:hover{color:var(--rouge2)}
     :focus-visible{outline:2px solid var(--rouge2);outline-offset:3px}
   </style>
   <style>
@@ -159,7 +162,7 @@
             <a class="footer-phone" href="tel:+212666255730"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 66 25 57 30</span></a>
             <a class="footer-phone" href="tel:+212668529201"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 68 52 92 01</span></a>
           </div>
-          <p class="footer-meta">Email: hazelcar@gmail.com<br>Adresse: Casablanca — Benslimane, Maroc</p>
+          <p class="footer-meta">Email: <a class="footer-email" href="mailto:hazilcar@gmail.com">hazilcar@gmail.com</a><br>Adresse: Casablanca — Benslimane, Maroc</p>
         </div>
         <div class="footer-col"><h4>Suivez-nous</h4>
           <p>
@@ -387,10 +390,11 @@
   }
 
   const OPTIONS_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
+  const AIRPORT_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
 
   // Catalogue (Tucson #1, Clio 5 #2, 208 #3, Duster #4, Accent #5, then remaining vehicles)
   const cars=[
-    { id:'tucson', brand:'Hyundai', name:'TUCSON', fuel:'Essence', gear:'Automatique', price:600, img:'image/TUCSON.jpg' },
+    { id:'tucson', brand:'Hyundai', name:'TUCSON', fuel:'Diesel', gear:'Automatique', price:600, img:'image/TUCSON.jpg' },
     { id:'clio5', brand:'Renault', name:'CLIO 5', fuel:'Diesel', gear:'Manuelle', price:300, img:'image/clio5.jpg' },
     { id:'p208', brand:'Peugeot', name:'208', fuel:'Diesel', gear:'Manuelle', price:300, img:'image/208.jpg' },
     { id:'duster', brand:'Dacia', name:'Duster', fuel:'Diesel', gear:'Manuelle', price:380, img:'image/duster1.jpg'},
@@ -412,7 +416,7 @@
     { id:'troc', brand:'Volkswagen', name:'T-ROC', fuel:'Diesel', gear:'Automatique', price:600, img:'image/T6ROC.jpg' },
 
     { id:'astra', brand:'Opel', name:'ASTRA', fuel:'Diesel', gear:'Manuelle', price:350, img:'image/ASTRA.jpg' },
-    { id:'mokka', brand:'Opel', name:'MOKKA', fuel:'Diesel', gear:'Manuelle', price:450, img:'image/MOKKA.jpg' },
+    { id:'mokka', brand:'Opel', name:'MOKKA', fuel:'Diesel', gear:'Automatique', price:450, img:'image/MOKKA.jpg' },
 
     { id:'lion', brand:'Cupra', name:'LION', fuel:'Diesel', gear:'Automatique', price:700, img:'image/LION.jpg' },
     { id:'formentor', brand:'Cupra', name:'Formentor', fuel:'Diesel', gear:'Automatique', price:800, img:'image/FORMENTOR.jpg' }
@@ -479,7 +483,7 @@
             <span class="price-badge">${priceHtml}</span>
           </div>
           <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
-          <div class="meta">Livraison aéroport disponible</div>
+          <div class="meta">${AIRPORT_ICON_SVG}<span>Livraison aéroport disponible</span></div>
           <div class="actions">
             <button type="button" class="btn primary reserve-btn" data-id="${c.id}">Réserver</button>
           </div>
