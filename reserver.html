@@ -100,6 +100,15 @@
     .price-total-eur{display:block;font-size:12.5px;font-weight:600;color:#e4bdbd;margin-top:2px}
     .price-summary.is-error .price-summary-total{font-size:13px;font-weight:600;color:#ffb4ae}
     .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+    footer{margin-top:44px;border-top:1px solid var(--line);color:var(--txt-d);padding:28px 0 34px;font-size:14px}
+    .footer-top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;margin-bottom:20px}
+    .footer-col{flex:1;min-width:220px}
+    .footer-col h4{color:var(--txt);margin:0 0 10px;font-size:15px}
+    .footer-phones{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+    .footer-phone{display:inline-flex;align-items:center;gap:8px;color:var(--txt);font-weight:600;width:fit-content;transition:color .18s}
+    .footer-phone:hover{color:var(--rouge2)}
+    .footer-phone svg{width:14px;height:14px;color:var(--rouge2);flex-shrink:0}
+    .footer-meta{margin:0;line-height:1.6}
     :focus-visible{outline:2px solid var(--rouge2);outline-offset:3px}
   </style>
   <style>
@@ -138,6 +147,31 @@
     </div>
     <div id="carsGrid" class="grid" aria-live="polite"></div>
   </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col"><h4>HAZEL CAR</h4><p>Location de voitures au Maroc — confort, sécurité et prix compétitifs.</p></div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-phones">
+            <a class="footer-phone" href="tel:+212661957035"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 6 61 95 70 35</span></a>
+            <a class="footer-phone" href="tel:+212666255730"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 66 25 57 30</span></a>
+            <a class="footer-phone" href="tel:+212668529201"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+212 06 68 52 92 01</span></a>
+          </div>
+          <p class="footer-meta">Email: hazelcar@gmail.com<br>Adresse: Casablanca — Benslimane, Maroc</p>
+        </div>
+        <div class="footer-col"><h4>Suivez-nous</h4>
+          <p>
+            <a href="https://www.facebook.com/share/1SAkzEfSeV/?mibextid=wwXIfr">Facebook</a> ·
+            <a href="https://www.instagram.com/hazel.car01?igsh=MXFpcDlucWVkdmYxMQ==">Instagram</a> ·
+            <a href="https://wa.me/212666255730?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20voitures">WhatsApp</a>
+          </p>
+        </div>
+      </div>
+      <div>© <span id="year"></span> HAZEL CAR — Tous droits réservés</div>
+    </div>
+  </footer>
 
   <div class="modal-backdrop" id="reserveModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -641,6 +675,7 @@ sessionStorage.setItem('hz_review_done','1');
 closeRate();
 alert('Merci ! Votre avis sera visible sur la page d’accueil.');
 });
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
