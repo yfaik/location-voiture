@@ -310,9 +310,10 @@
     if(parts.length!==3 || parts.some(Number.isNaN)) return null;
     return Date.UTC(parts[0], parts[1]-1, parts[2]);
   }
-  const EUR_RATE=10.8;
+  const EUR_RATE=10;
   function toEur(amount){
-    return Math.round(amount/EUR_RATE);
+    const v=amount/EUR_RATE;
+    return Number.isInteger(v)?v:Number(v.toFixed(2));
   }
   function formatAmount(amount){
     return `${new Intl.NumberFormat('fr-FR').format(amount)} DH`;
@@ -434,7 +435,7 @@
       const fullTitle=formatCarTitle(c);
       const el=document.createElement('article'); el.className='card';
       const priceHtml=c.price
-        ? `À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(~${formatEur(c.price)})</span>`
+        ? `À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(${formatEur(c.price)})</span>`
         : 'Tarif sur demande';
       el.innerHTML=`
         <div class="card-media"><img src="${c.img}" alt="${fullTitle}" loading="lazy"></div>
@@ -517,8 +518,8 @@
     const dayWord=est.days>1 ? 'jours' : 'jour';
     const sameDayNote=est.diffDays===0 ? ' (minimum 1 jour)' : '';
     if(est.total!==null){
-      priceBreakdown.textContent=`${est.days} ${dayWord}${sameDayNote} × ${formatAmount(est.daily)}/jour (~${formatEur(est.daily)}/jour)`;
-      priceTotal.innerHTML=`<span>${formatAmount(est.total)}</span><span class="price-total-eur">~${formatEur(est.total)}</span>`;
+      priceBreakdown.textContent=`${est.days} ${dayWord}${sameDayNote} × ${formatAmount(est.daily)}/jour (${formatEur(est.daily)}/jour)`;
+      priceTotal.innerHTML=`<span>${formatAmount(est.total)}</span><span class="price-total-eur">${formatEur(est.total)}</span>`;
     }else{
       priceBreakdown.textContent=`Durée : ${est.days} ${dayWord}${sameDayNote}`;
       priceTotal.textContent='Sur devis';
@@ -553,7 +554,7 @@
     carFuelIcon.innerHTML=getFuelIconSvg(car.fuel);
     carFuelText.textContent=car.fuel || '—';
     carDailyPriceBadge.innerHTML=car.price
-      ? `${formatAmount(car.price)}/jour <span class="price-eur">(~${formatEur(car.price)})</span>`
+      ? `${formatAmount(car.price)}/jour <span class="price-eur">(${formatEur(car.price)})</span>`
       : 'Sur devis';
 
     pickup.value=''; dropoff.value=''; clientName.value=''; clientPhone.value=''; note.value='';
@@ -583,7 +584,7 @@
     }
     const dayWord=est.days>1 ? 'jours' : 'jour';
     const priceLine=est.total!==null
-      ? `• Prix estimé : ${formatAmount(est.total)} (~${formatEur(est.total)}) (${formatAmount(est.daily)}/jour · ~${formatEur(est.daily)}/jour)`
+      ? `• Prix estimé : ${formatAmount(est.total)} (${formatEur(est.total)}) (${formatAmount(est.daily)}/jour · ${formatEur(est.daily)}/jour)`
       : `• Prix estimé : Sur devis`;
     const msg = [
       `Bonjour, je souhaite réserver :`,

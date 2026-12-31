@@ -501,8 +501,8 @@
   }
   const OPTIONS_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>';
 
-  const EUR_RATE=10.8;
-  function toEur(dh){ return Math.round(dh/EUR_RATE); }
+  const EUR_RATE=10;
+  function toEur(dh){ const v=dh/EUR_RATE; return Number.isInteger(v)?v:Number(v.toFixed(2)); }
   function formatAmount(dh){ return `${new Intl.NumberFormat('fr-FR').format(dh)} DH`; }
   function formatEur(dh){ return `${new Intl.NumberFormat('fr-FR').format(toEur(dh))} €`; }
 
@@ -527,7 +527,7 @@
         <div class="card-body">
           <div class="car-title">
             <strong>${fullTitle}</strong>
-            <span class="price-badge">À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(~${formatEur(c.price)})</span></span>
+            <span class="price-badge">À partir de ${formatAmount(c.price)}/jour <span class="price-eur">(${formatEur(c.price)})</span></span>
           </div>
           <div class="badges"><span class="badge-sm">${getGearIconSvg(c.gear)}<span>${c.gear}</span></span><span class="badge-sm">${getFuelIconSvg(c.fuel)}<span>${c.fuel}</span></span><span class="badge-sm">${OPTIONS_ICON_SVG}<span>Toutes options</span></span></div>
           <div class="actions">
